@@ -302,17 +302,53 @@
     ]);
   }
 
+  /* Install commands are blurred until an address is given. They are also in
+     the README and on GitHub, so this is a courtesy ask, not a wall: the skip
+     link unlocks everything too. */
+  function unlockAll() {
+    $$('.cmd.is-locked').forEach(function (c) { c.classList.remove('is-locked'); });
+  }
+
+  function wireLocks() {
+    if (hasLead()) { unlockAll(); return; }
+    $$('.cmd').forEach(function (c) { c.classList.add('is-locked'); });
+
+    document.addEventListener('click', function (e) {
+      var cmd = e.target.closest('.cmd.is-locked');
+      if (!cmd) return;
+      e.preventDefault();
+      e.stopPropagation();
+      openGate(cmd, function () {
+        var code = cmd.querySelector('code');
+        if (code) copy(code.textContent.trim(), cmd.querySelector('.copy'));
+      });
+    }, true);
+  }
+
   function gated(skill, run) {
     return function () {
       // Until Kit is configured, never hold a file hostage to a form that
       // cannot store anything.
       if (hasLead()) { run(); return; }
-      openGate(skill, run);
+      openGate($('#detail-actions-anchor') || null, run);
     };
   }
 
-  function openGate(skill, run) {
-    var el = $('#lead-gate');
+  /* The gate is one node, moved to wherever it was triggered: below a locked
+     install command, or inside the skill drawer. */
+  function gateNode() {
+    var el = document.getElementById('lead-gate');
+    if (!el) {
+      el = document.createElement('div');
+      el.id = 'lead-gate';
+      el.className = 'lead-gate';
+    }
+    return el;
+  }
+
+  function openGate(anchor, run) {
+    var el = gateNode();
+    if (anchor && anchor.parentNode) anchor.parentNode.insertBefore(el, anchor.nextSibling);
     el.hidden = false;
     el.innerHTML =
       '<p class="lead-gate-ask">Want to know when we add skills?</p>' +
@@ -328,9 +364,11 @@
 
     var form = el.querySelector('form');
     var done = function () { el.hidden = true; el.innerHTML = ''; run(); };
+    var unlocked = function () { unlockAll(); done(); };
 
     el.querySelector('[data-skip]').addEventListener('click', function () {
       try { sessionStorage.setItem(LEAD_KEY, 'skipped'); } catch (e) {}
+      unlockAll();
       done();
     });
 
@@ -341,7 +379,7 @@
       if (!fn || em.indexOf('@') === -1) { form.classList.add('is-invalid'); return; }
       form.querySelector('button').textContent = 'Sending';
       try { localStorage.setItem(LEAD_KEY, '1'); } catch (e2) {}
-      subscribe(fn, em).then(done, done);   // fail open in both directions
+      subscribe(fn, em).then(unlocked, unlocked);   // fail open in both directions
     });
 
     form.firstname.focus();
@@ -460,6 +498,7 @@
       renderFacets();
       render();
       wire();
+      wireLocks();
       route(false);
     })
     .catch(function (err) {

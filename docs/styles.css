@@ -489,3 +489,19 @@ code, pre { font-family: var(--font-mono); font-size: .82em; font-weight: 400; }
   margin: 14px 0 0; font-size: 14px; line-height: 1.45; color: var(--gs-ink-4);
 }
 .lead-gate-skip .linkish { color: var(--gs-ink-3); margin-right: 4px; }
+
+/* Locked install commands. Blurred, not hidden: you can see there is a command
+   there and roughly how long it is, which reads as a request rather than a
+   wall. */
+.cmd.is-locked { cursor: pointer; position: relative; }
+.cmd.is-locked code {
+  filter: blur(5px); user-select: none; pointer-events: none;
+}
+.cmd.is-locked .copy { pointer-events: none; }
+.cmd.is-locked::after {
+  content: "Unlock"; position: absolute; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+  font: 500 14px/1 var(--font-display); letter-spacing: -.01em;
+  color: var(--gs-green);
+}
+.cmd-hero.is-locked::after { color: var(--gs-green); }
