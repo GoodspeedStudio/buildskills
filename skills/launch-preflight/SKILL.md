@@ -1,6 +1,8 @@
 ---
 name: launch-preflight
 description: Run the pre-launch checklist on a website and return a GO / NO-GO with blockers named and evidence attached. Covers redirects, DNS, analytics, forms and CRM integrations end to end, sitemap, robots, favicon, Open Graph, 404, password protection, staging URLs, indexing, CMS population and page-level SEO. Use when the user says "are we ready to launch", "pre-launch check", "go live checklist", "we're launching tomorrow", or "did we forget anything".
+category: Launch
+tags: [launch, checklist, qa]
 ---
 
 # Launch Preflight

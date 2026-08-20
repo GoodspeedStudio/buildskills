@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>buildskills — agent skills for design-to-production</title>
+<meta name="description" content="Agent skills for the design-to-production side of building websites and apps. Figma readiness, design-system translation, media performance, launch preflight, and the SEO layer that runs after go-live.">
+<meta property="og:title" content="buildskills — agent skills for design-to-production">
+<meta property="og:description" content="The checks that catch a Figma file that was never fit to send, a token set quietly growing a duplicate, a 4MB hero nobody measured, and a launch where 212 old URLs all redirect to the homepage.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#221F1A">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="masthead">
+  <div class="wrap">
+    <nav class="topnav">
+      <a class="wordmark" href="#">buildskills</a>
+      <div class="topnav-links">
+        <a href="#skills">Skills</a>
+        <a href="#install">Install</a>
+        <a class="repo-link" href="https://github.com/GoodspeedStudio/buildskills">GitHub</a>
+      </div>
+    </nav>
+
+    <h1 class="hero">Agent skills for the half nobody wrote down.</h1>
+    <p class="hero-sub">
+      There are good skill libraries for demand — conversion, copy, SEO, ads. There
+      isn't one for taking a design file and getting it shipped without the usual
+      tax. These are the checks that catch a Figma file that was never fit to send,
+      a token set quietly growing a duplicate, a 4MB hero nobody measured, and a
+      launch where 212 old URLs all redirect to the homepage.
+    </p>
+
+    <div class="hero-install">
+      <code id="hero-cmd">npx skills add GoodspeedStudio/buildskills</code>
+      <button class="copy-btn" data-copy="#hero-cmd">Copy</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section id="skills" class="section">
+    <div class="controls">
+      <input id="search" type="search" placeholder="Search skills…" autocomplete="off" aria-label="Search skills">
+      <div id="facets" class="facets"></div>
+      <select id="sort" aria-label="Sort skills">
+        <option value="category">By stage</option>
+        <option value="updated">Recently updated</option>
+        <option value="az">A–Z</option>
+      </select>
+    </div>
+    <div id="grid" class="grid" aria-live="polite"></div>
+    <p id="empty" class="empty" hidden>No skills match that. <button class="linkish" id="clear-filters">Clear filters</button></p>
+  </section>
+
+  <section id="install" class="section">
+    <h2>Install</h2>
+    <p class="section-lede">
+      The SKILL.md format is an open standard. Pick whichever route your agent uses —
+      they all end up with the same file on disk.
+    </p>
+
+    <div class="tabs" id="install-tabs">
+      <button class="tab is-active" data-tab="cli">Skills CLI</button>
+      <button class="tab" data-tab="claude">Claude Code</button>
+      <button class="tab" data-tab="manual">Any other agent</button>
+    </div>
+
+    <div class="tabpanel is-active" data-panel="cli">
+      <p>Installs every skill in the library.</p>
+      <div class="cmd"><code id="cmd-cli">npx skills add GoodspeedStudio/buildskills</code><button class="copy-btn" data-copy="#cmd-cli">Copy</button></div>
+    </div>
+
+    <div class="tabpanel" data-panel="claude">
+      <p>Add the marketplace, then install the plugin.</p>
+      <div class="cmd"><code id="cmd-cc1">/plugin marketplace add GoodspeedStudio/buildskills</code><button class="copy-btn" data-copy="#cmd-cc1">Copy</button></div>
+      <div class="cmd"><code id="cmd-cc2">/plugin install buildskills</code><button class="copy-btn" data-copy="#cmd-cc2">Copy</button></div>
+    </div>
+
+    <div class="tabpanel" data-panel="manual">
+      <p>Clone the ones you want, or copy any skill's markdown straight off its page here.</p>
+      <div class="cmd"><code id="cmd-man">git clone https://github.com/GoodspeedStudio/buildskills.git</code><button class="copy-btn" data-copy="#cmd-man">Copy</button></div>
+      <p class="note">Then drop a <code>skills/&lt;name&gt;/</code> directory wherever your agent scans — <code>~/.claude/skills/</code> for Claude Code, <code>.agents/skills/</code> for most others.</p>
+    </div>
+  </section>
+
+  <section id="discipline" class="section">
+    <h2>The discipline</h2>
+    <p class="section-lede">
+      Four rules run through all of these, and they're the reason they're worth
+      installing rather than pasting a checklist into a prompt.
+    </p>
+    <div class="rules">
+      <div class="rule">
+        <h3>Report, never rewrite</h3>
+        <p>Finding a problem and fixing it are different jobs with different risk profiles. These skills find. The two that edit say so on their page, on staging, with a policy.</p>
+      </div>
+      <div class="rule">
+        <h3>Grade by consequence</h3>
+        <p>BLOCK means the next step will guess, fail, or be redone. WARN means it works but worse. A checker that grades everything BLOCK gets ignored by the second project.</p>
+      </div>
+      <div class="rule">
+        <h3>Never downgrade a blocker because it's late</h3>
+        <p>Shipping with an open blocker is a real decision — record it as accepted, with a name against it. What breaks the list is a blocker quietly becoming a warning so the report can say GO.</p>
+      </div>
+      <div class="rule">
+        <h3>Every skill owes you a receipt</h3>
+        <p>What it checked, what it couldn't reach, what it found, and every judgement call it deferred. "No issues found" and "couldn't read the file" must never look the same.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="not-here" class="section">
+    <h2>What's deliberately not here</h2>
+    <p class="section-lede">
+      The routing tree these came from asks: would the answer be the same on every
+      project? Everything in this repo answers yes — fixed rules, fixed thresholds,
+      known conditions. That's why it's shareable.
+    </p>
+    <p class="section-lede">
+      The capabilities that answer no — the ones needing client context, a component
+      library, project history, brand judgement — aren't here. Not because they're
+      secret, but because a published version would be a worse version. A component
+      reuse agent that doesn't know your components is a search engine with no index.
+      So: the diagnosis is here, the translation isn't. That's the honest line, and
+      it's roughly where the value sits anyway.
+    </p>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <p>
+      Built and maintained by <a href="https://goodspeed.studio">Goodspeed</a>, an AI product
+      development agency in London. These are the checks we run on our own work.
+      MIT licensed, and if you'd rather someone else did the build,
+      <a href="https://goodspeed.studio/contact">get in touch</a>.
+    </p>
+    <p class="footer-links">
+      <a href="https://github.com/GoodspeedStudio/buildskills">Repository</a>
+      <a href="https://github.com/GoodspeedStudio/buildskills/blob/main/CONTEXT.md">CONTEXT.md</a>
+      <a href="https://github.com/coreyhaines31/marketingskills">marketingskills</a>
+    </p>
+  </div>
+</footer>
+
+<!-- Skill detail, opened from a card or a #skill/<name> deep link -->
+<div id="detail" class="detail" hidden>
+  <div class="detail-scrim" data-close></div>
+  <article class="detail-panel" role="dialog" aria-modal="true" aria-labelledby="detail-title">
+    <header class="detail-head">
+      <div>
+        <span class="chip" id="detail-category"></span>
+        <h2 id="detail-title"></h2>
+        <p id="detail-tagline" class="detail-tagline"></p>
+      </div>
+      <button class="close-btn" data-close aria-label="Close">×</button>
+    </header>
+    <div class="detail-actions">
+      <button class="btn btn-primary" id="copy-skill">Copy SKILL.md</button>
+      <button class="btn" id="download-skill">Download</button>
+      <a class="btn" id="view-source" href="#">View on GitHub</a>
+    </div>
+    <div class="detail-meta" id="detail-meta"></div>
+    <div class="detail-body markdown" id="detail-body"></div>
+  </article>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

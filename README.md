@@ -20,6 +20,10 @@ run.
 | [media-performance](skills/media-performance) | Catch oversized images, raster icons and uploaded video during the build, not in a Lighthouse score. |
 | [launch-preflight](skills/launch-preflight) | GO / NO-GO before go-live, with evidence attached to every check. |
 | [framer-seo-fixer](skills/framer-seo-fixer) | Apply on-page SEO fixes directly to a Framer project. Eleven fix patterns, three tiers. |
+| [seo-agent](skills/seo-agent) | The loop that runs after launch. Seven action types, a blocking safety chain, one digest a human reads. |
+| [seo-decay-monitor](skills/seo-decay-monitor) | Which pages are losing organic traffic, and which of those are worth doing anything about. |
+
+Browse them at **[goodspeedstudio.github.io/buildskills](https://goodspeedstudio.github.io/buildskills/)**.
 
 All of them read [CONTEXT.md](CONTEXT.md), which holds the discipline they share.
 
@@ -29,6 +33,13 @@ With the [skills CLI](https://github.com/obra/superpowers):
 
 ```bash
 npx skills add GoodspeedStudio/buildskills
+```
+
+In Claude Code, as a plugin marketplace:
+
+```
+/plugin marketplace add GoodspeedStudio/buildskills
+/plugin install buildskills
 ```
 
 Or clone the ones you want:
@@ -61,8 +72,19 @@ are we ready to launch tomorrow?
 map these Figma variables onto our tokens
 ```
 
+```
+what's losing traffic?
+```
+
+```
+do today's SEO work
+```
+
 `figma-readiness` and `design-system-translator` use the Figma MCP server.
-`framer-seo-fixer` uses `@framer/agent`. The rest need nothing beyond your agent.
+`framer-seo-fixer` uses `@framer/agent`. `seo-decay-monitor` needs Search
+Console. `seo-agent` needs Search Console plus a CMS adapter, and a filled-in
+`config.yml` — see [config.example.yml](skills/seo-agent/config.example.yml).
+The rest need nothing beyond your agent.
 
 ## The discipline
 
@@ -70,8 +92,11 @@ Four rules run through all of these, and they are the reason they're worth
 installing rather than pasting a checklist into a prompt.
 
 **Report, never rewrite.** Finding a problem and fixing it are different jobs
-with different risk profiles. These skills find. Only `framer-seo-fixer` edits,
-and it says so, on staging, with a tier policy.
+with different risk profiles. Most of these find. Two of them write —
+`framer-seo-fixer` and `seo-agent` — and both say so in their first paragraph,
+both go to staging first, and both have a written policy for what they will do
+without asking. A skill that edits without declaring it is the one failure this
+library will not tolerate.
 
 **Grade by consequence.** BLOCK means the next step will guess, fail, or have to
 be redone. WARN means it'll work but worse. NOTE is hygiene. A checker that
@@ -100,6 +125,14 @@ reuse agent that doesn't know your components is a search engine with no index.
 So: the diagnosis is here. The translation isn't. That's the honest line, and
 it's roughly where the value sits anyway — knowing a Figma file is broken is not
 the same as being able to translate it.
+
+`seo-agent` looks like an exception and isn't quite one. It is an agent by the
+tree's own definition — several sources, several changes, a real loop. What makes
+it publishable is that all of its project context lives in a config file you
+write, not in the skill. The loop is fixed; the site it runs against is yours.
+The version we run internally has our clusters, our thresholds and our
+infrastructure in it, and that version is not here, for the same reason none of
+the others are: it would be a worse skill for anyone who isn't us.
 
 ## Contributing
 

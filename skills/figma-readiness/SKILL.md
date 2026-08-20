@@ -1,6 +1,8 @@
 ---
 name: figma-readiness
 description: Check whether a Figma file is structurally fit to hand to a developer or a translation agent before anyone starts building. Flags missing auto layout, unresolvable styles, fonts that do not exist in the target tool, Figma variants that will not transfer, uncomponentised repeats, and raster icons. Returns a per-page READY / READY WITH NOTES / NOT READY verdict with a blocking list. Use when the user says "is this Figma file ready", "check the Figma before we build", "why is this design going to be painful", "audit this Figma file", "handoff check", or shares a Figma URL ahead of a build.
+category: Design handoff
+tags: [figma, audit, handoff]
 ---
 
 # Figma Readiness

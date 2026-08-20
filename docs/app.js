@@ -1,0 +1,291 @@
+/* buildskills site — reads site-data.json, renders the library.
+   No framework and no build step: tools/build-site-data.py is the only
+   generator, and everything below runs against its output. */
+
+(function () {
+  'use strict';
+
+  var DATA = null;
+  var state = { q: '', categories: [], sort: 'category' };
+
+  // Stage order, so "By stage" reads as the order you'd actually hit them in.
+  var STAGE_ORDER = ['Design handoff', 'Build quality', 'Launch', 'SEO'];
+
+  var $ = function (sel, root) { return (root || document).querySelector(sel); };
+  var $$ = function (sel, root) {
+    return Array.prototype.slice.call((root || document).querySelectorAll(sel));
+  };
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+
+  function stageRank(cat) {
+    var i = STAGE_ORDER.indexOf(cat);
+    return i === -1 ? STAGE_ORDER.length : i;
+  }
+
+  function fmtDate(iso) {
+    if (!iso) return null;
+    var d = new Date(iso);
+    if (isNaN(d)) return null;
+    return d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+  }
+
+  /* A skill that writes to a live site is a different proposition from one that
+     reports, so the card says which before you install it. Detected from the
+     skill's own declaration line rather than a frontmatter flag someone forgets
+     to set. */
+  function edits(skill) {
+    return /this skill (edits|edits and publishes)/i.test(skill.content);
+  }
+
+  // ---------- rendering ----------
+
+  function cardHTML(s) {
+    var tags = (s.tags || []).slice(0, 3).map(function (t) {
+      return '<span class="tag">#' + esc(t) + '</span>';
+    }).join('');
+    return '' +
+      '<button class="card" data-skill="' + esc(s.name) + '">' +
+        '<div class="card-top">' +
+          '<span class="chip">' + esc(s.category) + '</span>' +
+          (edits(s) ? '<span class="badge-edits">edits</span>' : '') +
+        '</div>' +
+        '<h3>' + esc(s.displayName) + '</h3>' +
+        '<p>' + esc(s.tagline || s.description) + '</p>' +
+        '<div class="card-foot">' + tags + '</div>' +
+      '</button>';
+  }
+
+  function matches(s) {
+    if (state.categories.length && state.categories.indexOf(s.category) === -1) return false;
+    if (!state.q) return true;
+    var hay = [s.name, s.displayName, s.description, s.tagline, s.category]
+      .concat(s.tags || []).join(' ').toLowerCase();
+    // Every word must appear somewhere, so "seo decay" narrows rather than widens.
+    return state.q.toLowerCase().split(/\s+/).every(function (w) {
+      return hay.indexOf(w) !== -1;
+    });
+  }
+
+  function sorted(list) {
+    var by = {
+      az: function (a, b) { return a.displayName.localeCompare(b.displayName); },
+      updated: function (a, b) { return (b.updated || '').localeCompare(a.updated || ''); },
+      category: function (a, b) {
+        return stageRank(a.category) - stageRank(b.category) ||
+               a.displayName.localeCompare(b.displayName);
+      }
+    };
+    return list.slice().sort(by[state.sort] || by.category);
+  }
+
+  function render() {
+    var list = sorted(DATA.skills.filter(matches));
+    $('#grid').innerHTML = list.map(cardHTML).join('');
+    $('#empty').hidden = list.length > 0;
+    $$('.facet').forEach(function (b) {
+      b.classList.toggle('is-on', state.categories.indexOf(b.dataset.category) !== -1);
+    });
+  }
+
+  function renderFacets() {
+    var cats = [];
+    DATA.skills.forEach(function (s) {
+      if (cats.indexOf(s.category) === -1) cats.push(s.category);
+    });
+    cats.sort(function (a, b) { return stageRank(a) - stageRank(b); });
+    $('#facets').innerHTML = cats.map(function (c) {
+      var n = DATA.skills.filter(function (s) { return s.category === c; }).length;
+      return '<button class="facet" data-category="' + esc(c) + '">' +
+             esc(c) + ' <span aria-hidden="true">' + n + '</span></button>';
+    }).join('');
+  }
+
+  // ---------- detail panel ----------
+
+  function bodyWithoutFrontmatter(md) {
+    return md.replace(/^---\s*\n[\s\S]*?\n---\s*\n/, '');
+  }
+
+  function openSkill(name, push) {
+    var s = DATA.skills.filter(function (x) { return x.name === name; })[0];
+    if (!s) return;
+
+    $('#detail-category').textContent = s.category;
+    $('#detail-title').textContent = s.displayName;
+    // The card shows the body's opening line; the panel shows the frontmatter
+    // description instead, because that's the one carrying the trigger phrases —
+    // and the body repeats the tagline two inches further down anyway.
+    $('#detail-tagline').textContent = s.description;
+
+    var meta = [];
+    meta.push('<span><code>' + esc(s.name) + '</code></span>');
+    meta.push('<span>' + s.words.toLocaleString() + ' words</span>');
+    if (s.updated) meta.push('<span>Updated ' + esc(fmtDate(s.updated) || '') + '</span>');
+    if (s.extraFiles && s.extraFiles.length) {
+      meta.push('<span>+ ' + s.extraFiles.map(esc).join(', ') + '</span>');
+    }
+    meta.push('<span>' + (edits(s) ? 'Writes to your site' : 'Read-only — reports, never rewrites') + '</span>');
+    $('#detail-meta').innerHTML = meta.join('');
+
+    var md = bodyWithoutFrontmatter(s.content);
+    var target = $('#detail-body');
+    if (window.marked) {
+      target.className = 'detail-body markdown';
+      target.innerHTML = window.marked.parse(md);
+    } else {
+      // CDN blocked or offline. Raw markdown beats an empty panel.
+      target.className = 'detail-body markdown markdown-raw';
+      target.textContent = md;
+    }
+
+    $('#view-source').href = DATA.marketplace.repository + '/blob/main/' + s.path;
+    $('#copy-skill').onclick = function () { copy(s.content, this); };
+    $('#download-skill').onclick = function () { download(s.name + '.md', s.content); };
+
+    $('#detail').hidden = false;
+    document.body.style.overflow = 'hidden';
+    $('.detail-panel').scrollTop = 0;
+    $('.close-btn').focus();
+    if (push !== false) history.pushState({ skill: name }, '', '#skill/' + name);
+  }
+
+  function closeDetail(push) {
+    $('#detail').hidden = true;
+    document.body.style.overflow = '';
+    if (push !== false && location.hash.indexOf('#skill/') === 0) {
+      history.pushState({}, '', location.pathname);
+    }
+  }
+
+  // ---------- clipboard + download ----------
+
+  function copy(text, btn) {
+    var done = function () {
+      if (!btn) return;
+      var was = btn.textContent;
+      btn.textContent = 'Copied';
+      setTimeout(function () { btn.textContent = was; }, 1400);
+    };
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(done, function () { fallbackCopy(text, done); });
+    } else {
+      fallbackCopy(text, done);
+    }
+  }
+
+  function fallbackCopy(text, done) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.cssText = 'position:fixed;opacity:0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); done(); } catch (e) { /* nothing sensible left */ }
+    document.body.removeChild(ta);
+  }
+
+  function download(filename, text) {
+    var url = URL.createObjectURL(new Blob([text], { type: 'text/markdown' }));
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    a.click();
+    URL.revokeObjectURL(url);
+  }
+
+  // ---------- wiring ----------
+
+  function wire() {
+    $('#search').addEventListener('input', function (e) {
+      state.q = e.target.value.trim();
+      render();
+    });
+
+    $('#sort').addEventListener('change', function (e) {
+      state.sort = e.target.value;
+      render();
+    });
+
+    $('#facets').addEventListener('click', function (e) {
+      var b = e.target.closest('.facet');
+      if (!b) return;
+      var c = b.dataset.category;
+      var i = state.categories.indexOf(c);
+      if (i === -1) state.categories.push(c); else state.categories.splice(i, 1);
+      render();
+    });
+
+    $('#clear-filters').addEventListener('click', function () {
+      state.q = '';
+      state.categories = [];
+      $('#search').value = '';
+      render();
+    });
+
+    $('#grid').addEventListener('click', function (e) {
+      var card = e.target.closest('.card');
+      if (card) openSkill(card.dataset.skill);
+    });
+
+    $('#detail').addEventListener('click', function (e) {
+      if (e.target.closest('[data-close]')) closeDetail();
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && !$('#detail').hidden) closeDetail();
+      // "/" to search, unless you're already typing somewhere.
+      if (e.key === '/' && !/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName)) {
+        e.preventDefault();
+        $('#search').focus();
+      }
+    });
+
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest('.copy-btn');
+      if (!b) return;
+      var el = $(b.dataset.copy);
+      if (el) copy(el.textContent.trim(), b);
+    });
+
+    $('#install-tabs').addEventListener('click', function (e) {
+      var t = e.target.closest('.tab');
+      if (!t) return;
+      $$('.tab').forEach(function (x) { x.classList.toggle('is-active', x === t); });
+      $$('.tabpanel').forEach(function (p) {
+        p.classList.toggle('is-active', p.dataset.panel === t.dataset.tab);
+      });
+    });
+
+    window.addEventListener('popstate', function () { route(false); });
+  }
+
+  function route(push) {
+    var m = location.hash.match(/^#skill\/(.+)$/);
+    if (m) openSkill(decodeURIComponent(m[1]), push);
+    else closeDetail(false);
+  }
+
+  fetch('site-data.json')
+    .then(function (r) {
+      if (!r.ok) throw new Error('site-data.json returned ' + r.status);
+      return r.json();
+    })
+    .then(function (d) {
+      DATA = d;
+      renderFacets();
+      render();
+      wire();
+      route(false);
+    })
+    .catch(function (err) {
+      $('#grid').innerHTML =
+        '<p class="empty">Couldn\'t load the skill index (' + esc(err.message) + '). ' +
+        'The repository itself is always the source of truth: ' +
+        '<a href="https://github.com/GoodspeedStudio/buildskills/tree/main/skills">browse skills/ on GitHub</a>.</p>';
+    });
+})();

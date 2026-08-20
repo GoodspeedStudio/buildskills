@@ -1,0 +1,57 @@
+# Publish docs/ to GitHub Pages.
+#
+# site-data.json is generated here rather than committed, for the same reason
+# dist/ is gitignored: a generated file in the repo eventually drifts from the
+# skills it describes, and a stale index is worse than no index.
+#
+# One-time setup: Settings → Pages → Source: GitHub Actions.
+
+name: Deploy site
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'skills/**'
+      - 'docs/**'
+      - 'tools/build-site-data.py'
+      - '.claude-plugin/marketplace.json'
+      - '.github/workflows/pages.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # build-site-data.py reads git history for skill dates
+
+      - name: Build site-data.json
+        run: python3 tools/build-site-data.py
+
+      - name: Check the marketplace manifest is valid JSON
+        run: python3 -c "import json; json.load(open('.claude-plugin/marketplace.json'))"
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: docs
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

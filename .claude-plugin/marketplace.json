@@ -1,0 +1,26 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "buildskills",
+  "description": "Agent skills for the design-to-production side of building websites and apps. Figma readiness, design-system translation, media performance, launch preflight, and the SEO layer that runs after go-live.",
+  "owner": {
+    "name": "Goodspeed",
+    "url": "https://goodspeed.studio"
+  },
+  "plugins": [
+    {
+      "name": "buildskills",
+      "displayName": "buildskills",
+      "description": "Seven checks and loops for getting a design file shipped and keeping it ranking. Figma readiness, design-system reconciliation, media performance, launch preflight, Framer SEO fixes, an autonomous SEO loop, and organic decay diagnosis.",
+      "category": "productivity",
+      "tags": ["skills", "figma", "framer", "seo", "design-systems", "launch", "web"],
+      "author": {
+        "name": "Goodspeed",
+        "url": "https://goodspeed.studio"
+      },
+      "homepage": "https://goodspeedstudio.github.io/buildskills/",
+      "repository": "https://github.com/GoodspeedStudio/buildskills",
+      "license": "MIT",
+      "source": "./"
+    }
+  ]
+}

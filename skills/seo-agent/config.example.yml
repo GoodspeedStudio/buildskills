@@ -1,0 +1,64 @@
+# Copy to config.yml and fill in. The agent will not run without it.
+#
+# Only `site`, `cms` and `data_sources.search_console` are required. Everything
+# else degrades gracefully — fewer sources means fewer diagnoses, not a crash.
+
+site:
+  domain: example.com
+  staging_url: staging.example.com    # required. The agent never writes
+                                      # straight to production.
+
+cms:
+  adapter: manual                     # framer | webflow | wordpress | git | manual
+  project_id: ""                      # whatever your adapter needs
+  staging_first: true                 # ALWAYS. Do not set this false.
+
+data_sources:
+  search_console: true                # the one genuinely required source
+  site_audit:
+    enabled: false                    # Ahrefs, Screaming Frog, Sitebulb, etc.
+    project_id: ""
+  rank_tracker:
+    enabled: false
+    project_id: ""
+  crm:
+    enabled: false
+    landing_page_property: ""         # first-touch URL property
+    conversion_event: ""              # the event that counts as a conversion
+
+digest:
+  channel: "stdout"                   # Slack channel ID, an email, or stdout
+  time_utc: "08:00"
+
+caps:
+  new_articles_per_day: 2
+  refreshes_per_day: 5
+  max_concurrent_artifacts: 16
+
+# Thresholds. Defaults are sane; tune after watching a few weeks of digests.
+thresholds:
+  ctr_rewrite:
+    max_position: 10
+    ctr_ratio_of_benchmark: 0.5
+    min_impressions_90d: 1000
+  refresh:
+    position_range: [11, 20]
+    min_impressions_90d: 500
+    stale_after_days: 60
+  kill:
+    min_impressions_90d: 5000
+    max_clicks: 5
+    min_position: 30
+
+# Clusters are how the agent knows what it is allowed to write about.
+# With none configured it runs types 1, 2 and 6 only, and refuses to write
+# new content. That refusal is correct — do not work around it.
+clusters:
+  - id: example_cluster
+    label: What this group of pages is for
+    spearheads:
+      - /the-main-page
+      - /blog/the-supporting-post
+    seed_terms:
+      - term one
+      - term two
