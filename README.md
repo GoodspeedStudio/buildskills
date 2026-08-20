@@ -157,8 +157,6 @@ If you'd rather someone else did the build: [get in
 touch](https://goodspeed.studio/contact). If you'd rather not, the repo is MIT
 and that's genuinely fine.
 
-Also worth your time: [marketingskills](https://github.com/coreyhaines31/marketingskills)
-by Corey Haines, which does this properly for the demand side.
 
 ## License
 

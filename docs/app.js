@@ -231,6 +231,14 @@
       target.textContent = md;
     }
 
+    /* One skill, not the library. Curl rather than a package command because
+       it works on any agent that reads SKILL.md, and because it is verifiable:
+       the path it fetches is the path shown. */
+    $('#skill-install').textContent =
+      'mkdir -p ~/.claude/skills/' + s.name + ' && curl -sL ' +
+      'https://raw.githubusercontent.com/GoodspeedStudio/buildskills/main/' + s.path +
+      ' -o ~/.claude/skills/' + s.name + '/SKILL.md';
+
     $('#view-source').href = DATA.marketplace.repository + '/blob/main/' + s.path;
     var copyBtn = $('#copy-skill'), dlBtn = $('#download-skill');
     copyBtn.onclick = gated(s, function () { copy(s.content, copyBtn); });

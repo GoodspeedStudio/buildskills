@@ -489,3 +489,10 @@ code, pre { font-family: var(--font-mono); font-size: .82em; font-weight: 400; }
   margin: 14px 0 0; font-size: 14px; line-height: 1.45; color: var(--gs-ink-4);
 }
 .lead-gate-skip .linkish { color: var(--gs-ink-3); margin-right: 4px; }
+
+/* Per-skill install, in the drawer. Long command, so it scrolls rather than
+   wrapping into three lines of noise. */
+.cmd-skill { display: flex; width: 100%; margin: 0 0 8px; }
+.cmd-skill code { font-size: 12px; }
+.skill-install-note { margin: 0 0 20px; font-size: 13px; color: var(--gs-ink-4); }
+.skill-install-note a { text-decoration: underline; text-underline-offset: 3px; }
