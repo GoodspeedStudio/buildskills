@@ -5,6 +5,7 @@ category: Design
 tags: [style-tile, art-direction, design-system, b2b-saas]
 mode: makes
 tools:
+works_with: figma, framer, webflow, any design tool
 tools_optional: figma
 ---
 

@@ -5,6 +5,7 @@ category: Plan
 tags: [migration, redirects, seo, relaunch]
 mode: makes
 tools:
+works_with: framer, webflow, wordpress, squarespace, shopify
 tools_optional: search-console, ahrefs
 ---
 

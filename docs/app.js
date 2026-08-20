@@ -76,7 +76,9 @@
     'search-console': { label: 'Search Console', bg: '#4285F4', mono: 'G' },
     'ahrefs':         { label: 'Ahrefs',         bg: '#054ADA', mono: 'a' },
     'webflow':        { label: 'Webflow',        bg: '#146EF5', mono: 'W' },
-    'wordpress':      { label: 'WordPress',      bg: '#21759B', mono: 'W' }
+    'wordpress':      { label: 'WordPress',      bg: '#21759B', mono: 'W' },
+    'squarespace':    { label: 'Squarespace',    bg: '#1A1A1A', mono: 'S' },
+    'shopify':        { label: 'Shopify',        bg: '#5E8E3E', mono: 'S' }
   };
 
   function toolTile(key) {
@@ -94,9 +96,16 @@
   /* On a card: the required tools, or the fact that there are none. "Needs
      nothing" is a genuine selling point for half this library, so it gets a
      badge rather than an empty row. */
+  /* A skill with no dependency has reach, not a gap. Saying "works with Framer,
+     Webflow, Squarespace" answers the question someone actually has; "no tools
+     required" answers one nobody asked. */
   function toolStrip(s) {
     if (!s.tools.length) {
-      return '<span class="tool-none">No tools required</span>';
+      var w = (s.worksWith || []).filter(function (x) { return x.indexOf('any') !== 0; });
+      if (!w.length) return '';
+      var named = w.slice(0, 3).map(toolLabel).join(', ');
+      var rest = w.length > 3 ? ' +' + (w.length - 3) : '';
+      return '<span class="tool-works">Works with ' + esc(named) + esc(rest) + '</span>';
     }
     return s.tools.map(function (k) {
       return '<span class="tool-chip">' + toolTile(k) +
@@ -217,6 +226,16 @@
     } else {
       rows += '<div class="tool-row"><span class="tool-row-label">Needs</span>' +
               '<span class="tool-none">Nothing beyond your agent</span></div>';
+    }
+    if (!s.tools.length && (s.worksWith || []).length) {
+      rows = '<div class="tool-row"><span class="tool-row-label">Works with</span>' +
+             s.worksWith.map(function (k) {
+               if (k.indexOf('any') === 0) {
+                 return '<span class="tool-none">' + esc(k) + '</span>';
+               }
+               return '<span class="tool-chip">' + toolTile(k) +
+                      '<span>' + esc(toolLabel(k)) + '</span></span>';
+             }).join('') + '</div>';
     }
     if (s.toolsOptional.length) {
       rows += '<div class="tool-row"><span class="tool-row-label">Optional</span>' +
@@ -489,6 +508,16 @@
     })
     .then(function (d) {
       DATA = d;
+      // Counts derive from the data. Hard-coded ones go stale the first time a
+      // skill is added, and nobody notices until a reader does.
+      var words = ['zero','one','two','three','four','five','six','seven','eight',
+                   'nine','ten','eleven','twelve','thirteen','fourteen','fifteen'];
+      var n = DATA.skills.length;
+      $$('[data-count]').forEach(function (el) {
+        var w = words[n] || String(n);
+        if (el.dataset.count === 'cap') w = w.charAt(0).toUpperCase() + w.slice(1);
+        el.textContent = w;
+      });
       renderFacets();
       render();
       wire();

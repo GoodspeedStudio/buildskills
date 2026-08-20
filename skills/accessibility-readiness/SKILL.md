@@ -4,6 +4,7 @@ description: Check whether a B2B SaaS website is fit to launch on accessibility,
 category: Launch
 tags: [accessibility, wcag, launch, b2b-saas]
 tools:
+works_with: framer, webflow, wordpress, squarespace
 tools_optional: figma
 ---
 

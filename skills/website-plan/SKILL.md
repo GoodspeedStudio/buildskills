@@ -5,6 +5,7 @@ category: Plan
 tags: [planning, discovery, scope, b2b-saas]
 mode: makes
 tools:
+works_with: any platform, framer, webflow, wordpress, squarespace, shopify
 ---
 
 # Website Plan

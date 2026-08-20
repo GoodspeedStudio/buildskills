@@ -249,6 +249,7 @@ code, pre { font-family: var(--font-mono); font-size: .82em; font-weight: 400; }
   background: rgba(54,73,60,.06); color: var(--gs-ink-3);
   font-size: 13px; white-space: nowrap;
 }
+.tool-works { font-size: 14px; color: var(--gs-ink-3); white-space: nowrap; }
 .tool-plus { font-size: 13px; color: var(--gs-ink-4); margin-left: 12px; white-space: nowrap; }
 
 /* ---------- bands ---------- */

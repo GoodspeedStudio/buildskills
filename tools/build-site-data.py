@@ -163,6 +163,7 @@ def main():
             "tags": parse_list(fields.get("tags")),
             "tools": parse_list(fields.get("tools")),
             "toolsOptional": parse_list(fields.get("tools_optional")),
+            "worksWith": parse_list(fields.get("works_with")),
             "path": str(rel),
             "bytes": len(text.encode("utf-8")),
             "words": len(body.split()),
