@@ -463,11 +463,9 @@ code, pre { font-family: var(--font-mono); font-size: .82em; font-weight: 400; }
 
 /* ---------- lead capture ---------- */
 
-.lead-gate {
-  padding: 8px 16px 16px; margin-bottom: 20px;
-  background: #fff; border-radius: var(--radius-md);
-  box-shadow: var(--shadow-sm);
-}
+/* No card around the embed. HubSpot renders its own white panel inside a
+   cross-origin iframe, so a second white box just framed a white box. */
+.lead-gate { margin: 0 0 12px; }
 .lead-gate-ask {
   margin: 0 0 14px;
   font-family: var(--font-display); font-weight: 500; font-size: 17px;
@@ -476,7 +474,7 @@ code, pre { font-family: var(--font-mono); font-size: .82em; font-weight: 400; }
 /* HubSpot renders the form itself, mostly out of reach of this stylesheet.
    These rules land on whatever it exposes; the rest is HubSpot's own styling
    and is configured in the form editor, not here. */
-.hs-form-frame { min-height: 40px; }
+.hs-form-frame { min-height: 40px; border-radius: var(--radius-md); overflow: hidden; }
 .hs-form-frame input[type="text"],
 .hs-form-frame input[type="email"] {
   padding: 11px 16px; font: 300 15px/1 var(--font-body);
