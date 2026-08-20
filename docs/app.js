@@ -10,6 +10,12 @@
 
   // Stage order, so "By stage" reads as the order you'd actually hit them in.
   var STAGE_ORDER = ['Design', 'Build', 'Launch', 'Grow'];
+  var STAGE_NOTE = {
+    'Design': 'Before anyone starts building',
+    'Build':  'While the thing is being made',
+    'Launch': 'The day it goes live',
+    'Grow':   'Everything after that'
+  };
 
   var $ = function (sel, root) { return (root || document).querySelector(sel); };
   var $$ = function (sel, root) {
@@ -99,17 +105,15 @@
       : '');
   }
 
-  function cardHTML(s) {
-
+  function rowHTML(s) {
     return '' +
-      '<button class="card" data-skill="' + esc(s.name) + '">' +
-        '<div class="card-top">' +
-          '<span class="chip">' + esc(s.category) + '</span>' +
-          (edits(s) ? '<span class="badge-edits">edits</span>' : '') +
-        '</div>' +
-        '<h3>' + esc(s.displayName) + '</h3>' +
-        '<p>' + esc(s.tagline || s.description) + '</p>' +
-        '<div class="card-foot">' + toolStrip(s) + '</div>' +
+      '<button class="row" data-skill="' + esc(s.name) + '">' +
+        '<span class="row-name">' + esc(s.displayName) +
+          (edits(s) ? '<span class="writes">writes</span>' : '') +
+        '</span>' +
+        '<p class="row-desc">' + esc(s.tagline || s.description) + '</p>' +
+        '<span class="row-tools">' + toolStrip(s) +
+          '<span class="row-arrow" aria-hidden="true">&rarr;</span></span>' +
       '</button>';
   }
 
@@ -138,7 +142,20 @@
 
   function render() {
     var list = sorted(DATA.skills.filter(matches));
-    $('#grid').innerHTML = list.map(cardHTML).join('');
+    var html = '', lastStage = null;
+
+    list.forEach(function (s) {
+      // Stage headings only make sense while the list is in stage order; any
+      // other sort is a flat list.
+      if (state.sort === 'category' && s.category !== lastStage) {
+        lastStage = s.category;
+        html += '<div class="stage-heading">' + esc(s.category) +
+                '<span>' + esc(STAGE_NOTE[s.category] || '') + '</span></div>';
+      }
+      html += rowHTML(s);
+    });
+
+    $('#index').innerHTML = html;
     $('#empty').hidden = list.length > 0;
     $$('.facet').forEach(function (b) {
       b.classList.toggle('is-on', state.categories.indexOf(b.dataset.category) !== -1);
@@ -277,11 +294,6 @@
       render();
     });
 
-    $('#sort').addEventListener('change', function (e) {
-      state.sort = e.target.value;
-      render();
-    });
-
     $('#facets').addEventListener('click', function (e) {
       var b = e.target.closest('.facet');
       if (!b) return;
@@ -298,9 +310,9 @@
       render();
     });
 
-    $('#grid').addEventListener('click', function (e) {
-      var card = e.target.closest('.card');
-      if (card) openSkill(card.dataset.skill);
+    $('#index').addEventListener('click', function (e) {
+      var row = e.target.closest('.row');
+      if (row) openSkill(row.dataset.skill);
     });
 
     $('#detail').addEventListener('click', function (e) {
@@ -354,7 +366,7 @@
       route(false);
     })
     .catch(function (err) {
-      $('#grid').innerHTML =
+      $('#index').innerHTML =
         '<p class="empty">Couldn\'t load the skill index (' + esc(err.message) + '). ' +
         'The repository itself is always the source of truth: ' +
         '<a href="https://github.com/GoodspeedStudio/buildskills/tree/main/skills">browse skills/ on GitHub</a>.</p>';
