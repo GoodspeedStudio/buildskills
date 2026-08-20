@@ -21,6 +21,7 @@ on yours.
 | [media-performance](skills/media-performance) | Catch oversized images, raster icons and uploaded video during the build, not in a Lighthouse score. |
 | [launch-preflight](skills/launch-preflight) | GO / NO-GO before go-live, with evidence attached to every check. |
 | [framer-seo-fixer](skills/framer-seo-fixer) | Apply on-page SEO fixes directly to a Framer project. Eleven fix patterns, three tiers. |
+| [accessibility-readiness](skills/accessibility-readiness) | Would this B2B SaaS site survive a procurement review? Keyboard path to the demo, contrast at the size it renders, and the pages nobody looks at. |
 | [seo-agent](skills/seo-agent) | The loop that runs after launch. Seven action types, a blocking safety chain, one digest a human reads. |
 | [seo-decay-monitor](skills/seo-decay-monitor) | Which pages are losing organic traffic, and which of those are worth doing anything about. |
 
