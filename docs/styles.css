@@ -89,6 +89,10 @@ code, pre { font-family: var(--mono); font-size: .875em; }
   max-width: 62ch; margin: 22px 0 0;
   font-size: 1.0625rem; color: var(--muted);
 }
+/* The hero is three short paragraphs rather than one block, so they sit
+   closer together than a normal paragraph gap would put them. */
+.hero-sub-tight { margin-top: 14px; }
+.hero-sub-tight:last-of-type { color: var(--ink); }
 
 .hero-install {
   display: inline-flex; align-items: center; gap: 4px;

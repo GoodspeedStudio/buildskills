@@ -1,7 +1,7 @@
 ---
 name: seo-decay-monitor
 description: Find the pages on a site that are losing organic traffic, and say why. Compares the last 30 days of Search Console data against the previous 30 for every ranking page, then diagnoses the cause — algorithm loss, intent shift, seasonal dip, retired topic, or a competitor taking the position — and returns the recommended response for each. Purely diagnostic; changes nothing. Use when the user says "what's losing traffic", "check for decaying pages", "why did this page drop", "decay report", or before planning a content refresh cycle.
-category: SEO
+category: Grow
 tags: [seo, search-console, diagnostics]
 ---
 

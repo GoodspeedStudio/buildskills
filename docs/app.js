@@ -9,7 +9,7 @@
   var state = { q: '', categories: [], sort: 'category' };
 
   // Stage order, so "By stage" reads as the order you'd actually hit them in.
-  var STAGE_ORDER = ['Design handoff', 'Build quality', 'Launch', 'SEO'];
+  var STAGE_ORDER = ['Design', 'Build', 'Launch', 'Grow'];
 
   var $ = function (sel, root) { return (root || document).querySelector(sel); };
   var $$ = function (sel, root) {

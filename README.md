@@ -2,14 +2,15 @@
 
 Agent skills for the design-to-production side of building websites and apps.
 
-There are good skill libraries for demand — conversion, copy, SEO, ads,
-analytics. There isn't one for the other half: taking a design file and getting
-it shipped without the usual tax. Figma files that were never fit to send. Token
-sets that quietly grow a duplicate. A 4MB hero nobody measured. A launch where
-212 old URLs all redirect to the homepage.
+Every build breaks in the same few places. A Figma file that was never fit to
+send. A second set of tokens nobody meant to create. A 4MB hero. A launch where
+212 old URLs all point at the homepage. Then six months of quietly losing the
+traffic you won.
 
-These are the checks that catch those, written as skills your coding agent can
-run.
+None of it is hard. It's just nobody's job.
+
+These are the checks we run on our own work, written as skills your agent can run
+on yours.
 
 ## The skills
 

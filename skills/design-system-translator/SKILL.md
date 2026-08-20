@@ -1,7 +1,7 @@
 ---
 name: design-system-translator
 description: Reconcile a client's Figma variables and styles onto an existing design system without creating a parallel set of near-duplicate tokens alongside it. Maps colour, typography, spacing, radii, effects and component names against the tokens you already have, reports exact matches, near matches and genuine conflicts. Use when the user says "map these Figma variables", "reconcile the design system", "we keep getting duplicate tokens", "translate this Figma into our tokens", or starts a build from a design file made outside their own system.
-category: Design handoff
+category: Design
 tags: [figma, design-systems, tokens]
 ---
 

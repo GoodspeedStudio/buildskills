@@ -1,7 +1,7 @@
 ---
 name: seo-agent
 description: Run an autonomous SEO loop over a site you own — review what changed overnight, classify every finding into one of seven action types, produce the artifact, ship it through a blocking safety chain, and post one digest a human reviews after the fact. Covers technical fixes, CTR rewrites, content refreshes, new BOFU articles, internal-link rebuilds, kill/consolidate and strategy escalation. Config-driven and CMS-agnostic. Use when the user says "run the SEO agent", "do today's SEO work", "what should I do in SEO today", "ship the SEO fixes", or when a scheduled daily job fires.
-category: SEO
+category: Grow
 tags: [seo, autonomous, content]
 ---
 
