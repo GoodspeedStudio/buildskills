@@ -308,13 +308,14 @@
     gateBuilt = true;
 
     $('#lead-gate').innerHTML =
-      '<p class="lead-gate-ask">Where should we send it?</p>' +
+      // No heading here: the form carries its own ask, set in the HubSpot
+      // form editor. Two stacked prompts read as a mistake.
       '<div class="hs-form-frame" id="hs-embed"' +
         ' data-region="' + HUBSPOT.region + '"' +
         ' data-form-id="' + HUBSPOT.form + '"' +
         ' data-portal-id="' + HUBSPOT.portal + '"></div>' +
       '<p class="lead-gate-skip">' +
-        '<button type="button" class="linkish" data-skip>No thanks, just give me the file</button>' +
+        '<button type="button" class="linkish" data-skip>Skip, or grab the file if the form is stuck</button>' +
         ' The repo is MIT, so you can always clone it instead.' +
       '</p>';
 
@@ -323,15 +324,24 @@
       releaseFile();
     });
 
-    // HubSpot posts a window message when the form is submitted.
+    /* HubSpot signals submission by posting a window message, but the exact
+       shape has changed across embed generations. Match loosely rather than
+       pinning to one: a missed signal means someone hands over an address and
+       gets nothing back, which is the worst outcome available here.
+
+       Even if every match below fails, nobody is stranded. The skip link stays
+       visible the whole time, so the file is always one click away and the
+       address has already been captured. */
     window.addEventListener('message', function (e) {
+      if (String(e.origin).indexOf('hsforms') === -1) return;
       var d = e.data;
-      if (!d || d.type !== 'hsFormCallback') return;
-      if (d.eventName === 'onFormSubmitted') {
-        try { localStorage.setItem(LEAD_KEY, '1'); } catch (e2) {}
-        // Let them see the thank-you HubSpot renders before the panel closes.
-        setTimeout(releaseFile, 900);
-      }
+      var name = d && (d.eventName || d.type || '');
+      if (typeof d === 'string') name = d;
+      if (String(name).toLowerCase().indexOf('submit') === -1) return;
+
+      try { localStorage.setItem(LEAD_KEY, '1'); } catch (e2) {}
+      // Let them see the thank-you HubSpot renders before the panel closes.
+      setTimeout(releaseFile, 1200);
     });
 
     var s = document.createElement('script');

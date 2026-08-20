@@ -464,7 +464,7 @@ code, pre { font-family: var(--font-mono); font-size: .82em; font-weight: 400; }
 /* ---------- lead capture ---------- */
 
 .lead-gate {
-  padding: 20px; margin-bottom: 20px;
+  padding: 8px 16px 16px; margin-bottom: 20px;
   background: #fff; border-radius: var(--radius-md);
   box-shadow: var(--shadow-sm);
 }
