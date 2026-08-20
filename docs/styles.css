@@ -316,3 +316,34 @@ code, pre { font-family: var(--mono); font-size: .875em; }
   .detail-panel { padding-bottom: 60px; }
   .controls { flex-direction: column; align-items: stretch; }
 }
+
+/* ---------- tool marks ---------- */
+
+.tool-tile {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 18px; height: 18px; flex: none; border-radius: 5px;
+  box-shadow: inset 0 0 0 1px rgba(34,31,26,.10);
+}
+.tool-mono {
+  font-family: var(--sans); font-size: 11px; font-weight: 650;
+  line-height: 1; color: #fff;
+}
+.tool-chip {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: .8125rem; color: var(--muted);
+}
+.tool-chip + .tool-chip { margin-left: 12px; }
+.tool-chip.is-optional { opacity: .72; }
+.tool-none {
+  font-size: .8125rem; color: var(--muted);
+  padding: 2px 9px; border-radius: 999px;
+  border: 1px dashed var(--line);
+}
+.tool-plus { font-size: .8125rem; color: var(--muted); margin-left: 12px; }
+
+.detail-tools { margin: -8px 0 22px; display: grid; gap: 8px; }
+.tool-row { display: flex; align-items: center; flex-wrap: wrap; gap: 4px; }
+.tool-row-label {
+  width: 74px; flex: none; font-size: .75rem; letter-spacing: .04em;
+  text-transform: uppercase; color: var(--muted);
+}

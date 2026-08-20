@@ -3,6 +3,8 @@ name: framer-seo-fixer
 description: Apply on-page SEO fixes directly to any Framer project — titles, meta descriptions, alt text, redirect-link cleanups, anchor text, schema markup, content freshness, canonicals, OpenGraph, RedirectNode hygiene, and internal linking (orphans + hub-and-spoke + anchor distribution). Auto-detects connected data sources and runs in three tiers — Framer-only (free default), Framer + Google Search Console (free, adds CTR-driven rewrites + decay detection + traffic-weighted prioritization), Framer + GSC + Ahrefs (paid, adds backlink-aware suggestions + AI citation tracking + competitor analysis). Use whenever the user says "fix SEO on my Framer site", "tighten my titles", "find orphans", "add FAQ schema to my blog", "bump year markers", "improve internal links", or any Framer + on-page SEO request. Self-contained for all 11 fix patterns.
 category: Grow
 tags: [framer, seo, on-page]
+tools: framer
+tools_optional: search-console, ahrefs
 ---
 
 # Framer SEO Fixer

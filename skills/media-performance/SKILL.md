@@ -3,6 +3,7 @@ name: media-performance
 description: Stop oversized or unsuitable images and video reaching production. Checks file size, dimensions, format appropriateness, raster icons that should be SVG, video encoding and background-video rules, duplicates, unused assets and mobile suitability. Returns pass / warn / fail per asset with the recommended action. Use when the user says "check the images", "why is this page heavy", "media audit", "are these assets too big", "optimise the media", or before any launch.
 category: Build
 tags: [performance, images, video]
+tools: 
 ---
 
 # Media Performance

@@ -44,10 +44,63 @@
 
   // ---------- rendering ----------
 
+  /* Tool marks. Every tool renders as the same 18px rounded tile so the row
+     reads as one system: the true mark where the mark is simple geometry,
+     a monogram in the brand colour where it isn't. Inline SVG rather than a
+     sprite or a CDN, because the whole site is three files and should stay
+     that way. */
+  var TOOLS = {
+    'figma': {
+      label: 'Figma', bg: '#FFFFFF',
+      svg: '<svg viewBox="0 0 38 57" width="11" height="16" aria-hidden="true">' +
+           '<path fill="#1abcfe" d="M19 28.5a9.5 9.5 0 1119 0 9.5 9.5 0 01-19 0z"/>' +
+           '<path fill="#0acf83" d="M0 47.5A9.5 9.5 0 019.5 38H19v9.5a9.5 9.5 0 11-19 0z"/>' +
+           '<path fill="#ff7262" d="M19 0v19h9.5a9.5 9.5 0 100-19H19z"/>' +
+           '<path fill="#f24e1e" d="M0 9.5A9.5 9.5 0 009.5 19H19V0H9.5A9.5 9.5 0 000 9.5z"/>' +
+           '<path fill="#a259ff" d="M0 28.5A9.5 9.5 0 009.5 38H19V19H9.5A9.5 9.5 0 000 28.5z"/>' +
+           '</svg>'
+    },
+    'framer': {
+      label: 'Framer', bg: '#0055FF',
+      svg: '<svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true">' +
+           '<path fill="#fff" d="M4 0h16v8h-8zM4 8h16l-8 8H4zM4 16h8v8z"/></svg>'
+    },
+    'search-console': { label: 'Search Console', bg: '#4285F4', mono: 'G' },
+    'ahrefs':         { label: 'Ahrefs',         bg: '#054ADA', mono: 'a' },
+    'webflow':        { label: 'Webflow',        bg: '#146EF5', mono: 'W' },
+    'wordpress':      { label: 'WordPress',      bg: '#21759B', mono: 'W' }
+  };
+
+  function toolTile(key) {
+    var t = TOOLS[key];
+    if (!t) return '';
+    var inner = t.svg || '<span class="tool-mono">' + esc(t.mono) + '</span>';
+    return '<span class="tool-tile" style="background:' + t.bg + '" ' +
+           'title="' + esc(t.label) + '">' + inner + '</span>';
+  }
+
+  function toolLabel(key) {
+    return TOOLS[key] ? TOOLS[key].label : key;
+  }
+
+  /* On a card: the required tools, or the fact that there are none. "Needs
+     nothing" is a genuine selling point for half this library, so it gets a
+     badge rather than an empty row. */
+  function toolStrip(s) {
+    if (!s.tools.length) {
+      return '<span class="tool-none">No tools required</span>';
+    }
+    return s.tools.map(function (k) {
+      return '<span class="tool-chip">' + toolTile(k) +
+             '<span>' + esc(toolLabel(k)) + '</span></span>';
+    }).join('') +
+    (s.toolsOptional.length
+      ? '<span class="tool-plus">+' + s.toolsOptional.length + ' optional</span>'
+      : '');
+  }
+
   function cardHTML(s) {
-    var tags = (s.tags || []).slice(0, 3).map(function (t) {
-      return '<span class="tag">#' + esc(t) + '</span>';
-    }).join('');
+
     return '' +
       '<button class="card" data-skill="' + esc(s.name) + '">' +
         '<div class="card-top">' +
@@ -56,7 +109,7 @@
         '</div>' +
         '<h3>' + esc(s.displayName) + '</h3>' +
         '<p>' + esc(s.tagline || s.description) + '</p>' +
-        '<div class="card-foot">' + tags + '</div>' +
+        '<div class="card-foot">' + toolStrip(s) + '</div>' +
       '</button>';
   }
 
@@ -129,6 +182,26 @@
     }
     meta.push('<span>' + (edits(s) ? 'Writes to your site' : 'Read-only — reports, never rewrites') + '</span>');
     $('#detail-meta').innerHTML = meta.join('');
+
+    var rows = '';
+    if (s.tools.length) {
+      rows += '<div class="tool-row"><span class="tool-row-label">Needs</span>' +
+              s.tools.map(function (k) {
+                return '<span class="tool-chip">' + toolTile(k) +
+                       '<span>' + esc(toolLabel(k)) + '</span></span>';
+              }).join('') + '</div>';
+    } else {
+      rows += '<div class="tool-row"><span class="tool-row-label">Needs</span>' +
+              '<span class="tool-none">Nothing beyond your agent</span></div>';
+    }
+    if (s.toolsOptional.length) {
+      rows += '<div class="tool-row"><span class="tool-row-label">Optional</span>' +
+              s.toolsOptional.map(function (k) {
+                return '<span class="tool-chip is-optional">' + toolTile(k) +
+                       '<span>' + esc(toolLabel(k)) + '</span></span>';
+              }).join('') + '</div>';
+    }
+    $('#detail-tools').innerHTML = rows;
 
     var md = bodyWithoutFrontmatter(s.content);
     var target = $('#detail-body');

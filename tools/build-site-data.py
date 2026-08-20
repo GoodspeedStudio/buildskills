@@ -54,7 +54,9 @@ def parse_frontmatter(text, path):
     return fields, text[m.end():]
 
 
-def parse_tags(raw):
+def parse_list(raw):
+    """Flat comma list, with or without brackets. Keeps the frontmatter to
+    two-space YAML that the discovery-index parser can also read."""
     if not raw:
         return []
     return [t.strip() for t in raw.strip("[]").split(",") if t.strip()]
@@ -157,7 +159,9 @@ def main():
             "description": " ".join(fields["description"].split()),
             "tagline": tagline(body),
             "category": fields.get("category", "Uncategorised"),
-            "tags": parse_tags(fields.get("tags")),
+            "tags": parse_list(fields.get("tags")),
+            "tools": parse_list(fields.get("tools")),
+            "toolsOptional": parse_list(fields.get("tools_optional")),
             "path": str(rel),
             "bytes": len(text.encode("utf-8")),
             "words": len(body.split()),
@@ -192,7 +196,8 @@ def main():
     out_path.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
     for s in skills:
-        print(f"  {s['name']:28} {s['category']:16} {s['words']:>5} words")
+        tools = ", ".join(s["tools"]) or "no tools"
+        print(f"  {s['name']:28} {s['category']:8} {s['words']:>5} w   {tools}")
     print(f"\n{len(skills)} skills → {out_path.relative_to(repo_root)} "
           f"({out_path.stat().st_size // 1024} KB)")
 
