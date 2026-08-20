@@ -99,9 +99,7 @@
     });
     cats.sort(function (a, b) { return stageRank(a) - stageRank(b); });
     $('#facets').innerHTML = cats.map(function (c) {
-      var n = DATA.skills.filter(function (s) { return s.category === c; }).length;
-      return '<button class="facet" data-category="' + esc(c) + '">' +
-             esc(c) + ' <span aria-hidden="true">' + n + '</span></button>';
+      return '<button class="facet" data-category="' + esc(c) + '">' + esc(c) + '</button>';
     }).join('');
   }
 
