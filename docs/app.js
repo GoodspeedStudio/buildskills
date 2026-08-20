@@ -236,7 +236,7 @@
     copyBtn.onclick = gated(s, function () { copy(s.content, copyBtn); });
     dlBtn.onclick = gated(s, function () { download(s.name + '.md', s.content); });
     $('#lead-gate').hidden = true;
-    pendingRun = null;
+    $('#lead-gate').innerHTML = '';
 
     $('#detail').hidden = false;
     document.body.style.overflow = 'hidden';
@@ -258,36 +258,30 @@
      links straight to it. What asks for an address is taking a skill away, and
      it asks once.
 
-     The form is HubSpot's own embed rather than a hand-rolled POST. The
-     integration endpoint accepts any field name and silently drops the ones
-     that are not connected to the form, returning 200 either way, so a
-     misconfigured form looks identical to a working one. Letting HubSpot
-     render its own fields removes that failure mode entirely.
+     Kit rather than HubSpot, for two reasons. The form is our own markup, so it
+     looks like the rest of the page instead of a cross-origin iframe. And Kit
+     answers honestly: a bad request returns 401 with a message, where HubSpot's
+     forms endpoint returned 200 and stored nothing, four times, indistinguishably
+     from success.
 
-     What it introduces is a third party standing between someone and a file
-     they already clicked for. Ad blockers routinely block hsforms, and a
-     blocked script must not cost anyone a download. So:
-       - the script loads lazily, only when someone first opens the gate. A
-         visitor who never downloads never loads HubSpot at all.
-       - if the form has not rendered within 4s, the file is released anyway.
-       - the skip link is always there, and says why it is there. */
+     Three rules regardless of provider:
+       - fail open. An outage, an ad blocker or a 4s stall must never stop
+         someone getting the file. The action runs either way.
+       - ask once, remembered locally.
+       - always skippable, and say why. Anyone who wants the file without giving
+         an address can clone the repo, and pretending otherwise would be the one
+         dishonest thing on the site. */
 
-  var HUBSPOT = {
-    portal: '146683891',
-    form: '7a9427ac-354f-4abc-b77e-57bd81be5979',
-    region: 'eu1',
-    src: 'https://js-eu1.hsforms.net/forms/embed/146683891.js',
-    renderTimeoutMs: 4000
+  /* Kit's public form endpoint. No API key: the form id is the whole address,
+     the same one Kit's own embed posts to, and it sends
+     access-control-allow-origin: * so a browser POST from here is fine. Nothing
+     secret ships in this file. */
+  var KIT = {
+    endpoint: 'https://app.kit.com/forms/9824643/subscriptions',
+    timeoutMs: 4000
   };
   var LEAD_KEY = 'gs_buildskills_lead';
 
-  var gateBuilt = false;
-  var pendingRun = null;      // the download/copy waiting on this gate
-
-  /* Someone who gave an address is never asked again. Someone who declined is
-     left alone for the rest of the visit but may be asked on a later one:
-     re-prompting on every skill in the same session is nagging, and never
-     asking again after one decline throws away every future chance. */
   function hasLead() {
     try {
       return !!localStorage.getItem(LEAD_KEY) || !!sessionStorage.getItem(LEAD_KEY);
@@ -296,78 +290,61 @@
     }
   }
 
-  function releaseFile() {
-    var run = pendingRun;
-    pendingRun = null;
-    $('#lead-gate').hidden = true;
-    if (run) run();
+  function subscribe(firstname, email) {
+    return Promise.race([
+      fetch(KIT.endpoint, {
+        method: 'POST',
+        mode: 'no-cors',              // Kit answers with a 302 to its thank-you page
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email_address: email, first_name: firstname })
+      }),
+      new Promise(function (resolve) { setTimeout(resolve, KIT.timeoutMs); })
+    ]);
   }
 
-  function buildGate() {
-    if (gateBuilt) return;
-    gateBuilt = true;
+  function gated(skill, run) {
+    return function () {
+      // Until Kit is configured, never hold a file hostage to a form that
+      // cannot store anything.
+      if (hasLead()) { run(); return; }
+      openGate(skill, run);
+    };
+  }
 
-    $('#lead-gate').innerHTML =
-      // No heading here: the form carries its own ask, set in the HubSpot
-      // form editor. Two stacked prompts read as a mistake.
-      '<div class="hs-form-frame" id="hs-embed"' +
-        ' data-region="' + HUBSPOT.region + '"' +
-        ' data-form-id="' + HUBSPOT.form + '"' +
-        ' data-portal-id="' + HUBSPOT.portal + '"></div>' +
+  function openGate(skill, run) {
+    var el = $('#lead-gate');
+    el.hidden = false;
+    el.innerHTML =
+      '<p class="lead-gate-ask">Want to know when we add skills?</p>' +
+      '<form class="lead-gate-form" novalidate>' +
+        '<input name="firstname" type="text" placeholder="First name" autocomplete="given-name" required>' +
+        '<input name="email" type="email" placeholder="Email" autocomplete="email" required>' +
+        '<button type="submit" class="btn btn-primary">Send it</button>' +
+      '</form>' +
       '<p class="lead-gate-skip">' +
-        '<button type="button" class="linkish" data-skip>Skip, or grab the file if the form is stuck</button>' +
+        '<button type="button" class="linkish" data-skip>No thanks, just give me the file</button>' +
         ' The repo is MIT, so you can always clone it instead.' +
       '</p>';
 
-    $('#lead-gate').querySelector('[data-skip]').addEventListener('click', function () {
+    var form = el.querySelector('form');
+    var done = function () { el.hidden = true; el.innerHTML = ''; run(); };
+
+    el.querySelector('[data-skip]').addEventListener('click', function () {
       try { sessionStorage.setItem(LEAD_KEY, 'skipped'); } catch (e) {}
-      releaseFile();
+      done();
     });
 
-    /* HubSpot signals submission by posting a window message, but the exact
-       shape has changed across embed generations. Match loosely rather than
-       pinning to one: a missed signal means someone hands over an address and
-       gets nothing back, which is the worst outcome available here.
-
-       Even if every match below fails, nobody is stranded. The skip link stays
-       visible the whole time, so the file is always one click away and the
-       address has already been captured. */
-    window.addEventListener('message', function (e) {
-      if (String(e.origin).indexOf('hsforms') === -1) return;
-      var d = e.data;
-      var name = d && (d.eventName || d.type || '');
-      if (typeof d === 'string') name = d;
-      if (String(name).toLowerCase().indexOf('submit') === -1) return;
-
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var fn = form.firstname.value.trim();
+      var em = form.email.value.trim();
+      if (!fn || em.indexOf('@') === -1) { form.classList.add('is-invalid'); return; }
+      form.querySelector('button').textContent = 'Sending';
       try { localStorage.setItem(LEAD_KEY, '1'); } catch (e2) {}
-      // Let them see the thank-you HubSpot renders before the panel closes.
-      setTimeout(releaseFile, 1200);
+      subscribe(fn, em).then(done, done);   // fail open in both directions
     });
 
-    var s = document.createElement('script');
-    s.src = HUBSPOT.src;
-    s.defer = true;
-    s.onerror = releaseFile;   // blocked or offline: do not withhold the file
-    document.head.appendChild(s);
-  }
-
-  /* Wraps a take-away action. Runs it immediately for anyone who has already
-     given an address; otherwise shows the form once, then runs it either way. */
-  function gated(skill, run) {
-    return function () {
-      if (hasLead()) { run(); return; }
-      pendingRun = run;
-      buildGate();
-      $('#lead-gate').hidden = false;
-      $('#lead-gate').scrollIntoView({ block: 'nearest' });
-
-      // Nothing rendered in time means blocked, broken or offline. Release it.
-      setTimeout(function () {
-        var frame = $('#hs-embed');
-        var rendered = frame && (frame.querySelector('iframe, form') || frame.children.length);
-        if (pendingRun === run && !rendered) releaseFile();
-      }, HUBSPOT.renderTimeoutMs);
-    };
+    form.firstname.focus();
   }
 
   // ---------- clipboard + download ----------

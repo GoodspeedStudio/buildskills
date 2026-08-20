@@ -465,29 +465,26 @@ code, pre { font-family: var(--font-mono); font-size: .82em; font-weight: 400; }
 
 /* No card around the embed. HubSpot renders its own white panel inside a
    cross-origin iframe, so a second white box just framed a white box. */
-.lead-gate { margin: 0 0 12px; }
+.lead-gate {
+  padding: 20px; margin-bottom: 20px;
+  background: #fff; border-radius: var(--radius-md); box-shadow: var(--shadow-sm);
+}
 .lead-gate-ask {
   margin: 0 0 14px;
   font-family: var(--font-display); font-weight: 500; font-size: 17px;
   letter-spacing: -.015em;
 }
-/* HubSpot renders the form itself, mostly out of reach of this stylesheet.
-   These rules land on whatever it exposes; the rest is HubSpot's own styling
-   and is configured in the form editor, not here. */
-.hs-form-frame { min-height: 40px; border-radius: var(--radius-md); overflow: hidden; }
-.hs-form-frame input[type="text"],
-.hs-form-frame input[type="email"] {
-  padding: 11px 16px; font: 300 15px/1 var(--font-body);
-  color: var(--gs-green); background: var(--gs-beige);
-  border: 1px solid transparent; border-radius: var(--radius-pill);
+.lead-gate-form { display: flex; gap: 8px; flex-wrap: wrap; }
+.lead-gate-form input {
+  flex: 1 1 150px; min-width: 0; padding: 11px 16px;
+  font: 300 15px/1 var(--font-body); color: var(--gs-green);
+  background: var(--gs-beige); border: 1px solid transparent;
+  border-radius: var(--radius-pill);
 }
-.hs-form-frame input[type="submit"],
-.hs-form-frame button[type="submit"] {
-  padding: 11px 20px; cursor: pointer;
-  font: 500 14px/1 var(--font-display); letter-spacing: -.01em;
-  background: var(--gs-green); color: var(--gs-beige);
-  border: 0; border-radius: var(--radius-pill);
-}
+.lead-gate-form input::placeholder { color: var(--gs-ink-4); }
+.lead-gate-form input:focus { outline: none; border-color: var(--gs-line-strong); }
+.lead-gate-form.is-invalid input:invalid { border-color: var(--gs-peach); }
+.lead-gate-form button { flex: none; }
 .lead-gate-skip {
   margin: 14px 0 0; font-size: 14px; line-height: 1.45; color: var(--gs-ink-4);
 }
