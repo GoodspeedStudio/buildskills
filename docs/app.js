@@ -236,7 +236,7 @@
     copyBtn.onclick = gated(s, function () { copy(s.content, copyBtn); });
     dlBtn.onclick = gated(s, function () { download(s.name + '.md', s.content); });
     $('#lead-gate').hidden = true;
-    $('#lead-gate').innerHTML = '';
+    pendingRun = null;
 
     $('#detail').hidden = false;
     document.body.style.overflow = 'hidden';
@@ -258,24 +258,31 @@
      links straight to it. What asks for an address is taking a skill away, and
      it asks once.
 
-     Three rules, carried over from the /contact gate:
-       - fail open. A HubSpot outage, an ad blocker or a 4s stall must never
-         stop someone getting the file. The action runs regardless.
-       - ask once. Stored in localStorage, so it never interrupts twice.
-       - always skippable, and say why. Anyone who wants the file without
-         giving an address can clone the repo, and pretending otherwise
-         would be the one dishonest thing on the site. */
+     The form is HubSpot's own embed rather than a hand-rolled POST. The
+     integration endpoint accepts any field name and silently drops the ones
+     that are not connected to the form, returning 200 either way, so a
+     misconfigured form looks identical to a working one. Letting HubSpot
+     render its own fields removes that failure mode entirely.
 
-  /* Its own form, not the /contact gate's. Same portal, different GUID, so
-     someone who downloaded a markdown file is never confused with someone who
-     tried to book a call. */
+     What it introduces is a third party standing between someone and a file
+     they already clicked for. Ad blockers routinely block hsforms, and a
+     blocked script must not cost anyone a download. So:
+       - the script loads lazily, only when someone first opens the gate. A
+         visitor who never downloads never loads HubSpot at all.
+       - if the form has not rendered within 4s, the file is released anyway.
+       - the skip link is always there, and says why it is there. */
+
   var HUBSPOT = {
     portal: '146683891',
     form: '7a9427ac-354f-4abc-b77e-57bd81be5979',
-    endpoint: 'https://api-eu1.hsforms.com/submissions/v3/integration/submit/146683891/7a9427ac-354f-4abc-b77e-57bd81be5979',
-    timeoutMs: 4000
+    region: 'eu1',
+    src: 'https://js-eu1.hsforms.net/forms/embed/146683891.js',
+    renderTimeoutMs: 4000
   };
   var LEAD_KEY = 'gs_buildskills_lead';
+
+  var gateBuilt = false;
+  var pendingRun = null;      // the download/copy waiting on this gate
 
   /* Someone who gave an address is never asked again. Someone who declined is
      left alone for the rest of the visit but may be asked on a later one:
@@ -289,30 +296,49 @@
     }
   }
 
-  function rememberLead() {
-    try { localStorage.setItem(LEAD_KEY, '1'); } catch (e) { /* private mode */ }
+  function releaseFile() {
+    var run = pendingRun;
+    pendingRun = null;
+    $('#lead-gate').hidden = true;
+    if (run) run();
   }
 
-  function submitLead(firstname, email, skillName) {
-    var body = {
-      fields: [
-        { name: 'firstname', value: firstname },
-        { name: 'email', value: email }
-      ],
-      context: {
-        pageUri: location.href,
-        pageName: 'buildskills — ' + skillName
+  function buildGate() {
+    if (gateBuilt) return;
+    gateBuilt = true;
+
+    $('#lead-gate').innerHTML =
+      '<p class="lead-gate-ask">Where should we send it?</p>' +
+      '<div class="hs-form-frame" id="hs-embed"' +
+        ' data-region="' + HUBSPOT.region + '"' +
+        ' data-form-id="' + HUBSPOT.form + '"' +
+        ' data-portal-id="' + HUBSPOT.portal + '"></div>' +
+      '<p class="lead-gate-skip">' +
+        '<button type="button" class="linkish" data-skip>No thanks, just give me the file</button>' +
+        ' The repo is MIT, so you can always clone it instead.' +
+      '</p>';
+
+    $('#lead-gate').querySelector('[data-skip]').addEventListener('click', function () {
+      try { sessionStorage.setItem(LEAD_KEY, 'skipped'); } catch (e) {}
+      releaseFile();
+    });
+
+    // HubSpot posts a window message when the form is submitted.
+    window.addEventListener('message', function (e) {
+      var d = e.data;
+      if (!d || d.type !== 'hsFormCallback') return;
+      if (d.eventName === 'onFormSubmitted') {
+        try { localStorage.setItem(LEAD_KEY, '1'); } catch (e2) {}
+        // Let them see the thank-you HubSpot renders before the panel closes.
+        setTimeout(releaseFile, 900);
       }
-    };
-    // Race the request against a timeout. Whoever wins, the caller proceeds.
-    return Promise.race([
-      fetch(HUBSPOT.endpoint, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(body)
-      }),
-      new Promise(function (resolve) { setTimeout(resolve, HUBSPOT.timeoutMs); })
-    ]);
+    });
+
+    var s = document.createElement('script');
+    s.src = HUBSPOT.src;
+    s.defer = true;
+    s.onerror = releaseFile;   // blocked or offline: do not withhold the file
+    document.head.appendChild(s);
   }
 
   /* Wraps a take-away action. Runs it immediately for anyone who has already
@@ -320,49 +346,18 @@
   function gated(skill, run) {
     return function () {
       if (hasLead()) { run(); return; }
-      openGate(skill, run);
+      pendingRun = run;
+      buildGate();
+      $('#lead-gate').hidden = false;
+      $('#lead-gate').scrollIntoView({ block: 'nearest' });
+
+      // Nothing rendered in time means blocked, broken or offline. Release it.
+      setTimeout(function () {
+        var frame = $('#hs-embed');
+        var rendered = frame && (frame.querySelector('iframe, form') || frame.children.length);
+        if (pendingRun === run && !rendered) releaseFile();
+      }, HUBSPOT.renderTimeoutMs);
     };
-  }
-
-  function openGate(skill, run) {
-    var el = $('#lead-gate');
-    el.hidden = false;
-    el.innerHTML =
-      '<p class="lead-gate-ask">Where should we send it?</p>' +
-      '<form class="lead-gate-form" novalidate>' +
-        '<input name="firstname" type="text" placeholder="First name" autocomplete="given-name" required>' +
-        '<input name="email" type="email" placeholder="Email" autocomplete="email" required>' +
-        '<button type="submit" class="btn btn-primary">Send it</button>' +
-      '</form>' +
-      '<p class="lead-gate-skip">' +
-        '<button type="button" class="linkish" data-skip>No thanks, just give me the file</button>' +
-        ' The repo is MIT, so you can always clone it instead.' +
-      '</p>';
-
-    var form = el.querySelector('form');
-    var done = function () { el.hidden = true; el.innerHTML = ''; run(); };
-
-    el.querySelector('[data-skip]').addEventListener('click', function () {
-      try { sessionStorage.setItem(LEAD_KEY, 'skipped'); } catch (e) {}
-      done();
-    });
-
-    form.addEventListener('submit', function (e) {
-      e.preventDefault();
-      var fn = form.firstname.value.trim();
-      var em = form.email.value.trim();
-      if (!fn || em.indexOf('@') === -1) {
-        form.classList.add('is-invalid');
-        return;
-      }
-      form.querySelector('button').textContent = 'Sending';
-      rememberLead();
-      // Fail open in both directions: resolved, rejected or timed out, the
-      // person still gets what they clicked for.
-      submitLead(fn, em, skill.name).then(done, done);
-    });
-
-    form.firstname.focus();
   }
 
   // ---------- clipboard + download ----------
