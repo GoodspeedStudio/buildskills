@@ -502,3 +502,11 @@ code, pre { font-family: var(--font-mono); font-size: .82em; font-weight: 400; }
 .cmd-skill code { font-size: 12px; }
 .skill-install-note { margin: 0 0 20px; font-size: 13px; color: var(--gs-ink-4); }
 .skill-install-note a { text-decoration: underline; text-underline-offset: 3px; }
+
+/* Agents, in the hero. Marks rather than a list of names: four logos read
+   faster than four words and survive the line wrapping better. */
+.hero-agents {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 4px;
+  margin: 14px 0 0;
+}
+.hero-agents-note { font-size: 13px; color: var(--gs-ink-4); margin-left: 10px; }
