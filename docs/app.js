@@ -9,8 +9,9 @@
   var state = { q: '', categories: [], sort: 'category' };
 
   // Stage order, so "By stage" reads as the order you'd actually hit them in.
-  var STAGE_ORDER = ['Design', 'Build', 'Launch', 'Grow'];
+  var STAGE_ORDER = ['Plan', 'Design', 'Build', 'Launch', 'Grow'];
   var STAGE_NOTE = {
+    'Plan':   'Before anyone designs anything',
     'Design': 'Before anyone starts building',
     'Build':  'While the thing is being made',
     'Launch': 'The day it goes live',
@@ -44,8 +45,9 @@
      reports, so the card says which before you install it. Detected from the
      skill's own declaration line rather than a frontmatter flag someone forgets
      to set. */
-  function edits(skill) {
-    return /this skill (edits|edits and publishes)/i.test(skill.content);
+  function mode(skill) {
+    if (skill.mode) return skill.mode;
+    return /this skill (edits|edits and publishes)/i.test(skill.content) ? 'writes' : 'reports';
   }
 
   // ---------- rendering ----------
@@ -109,7 +111,7 @@
     return '' +
       '<button class="row" data-skill="' + esc(s.name) + '">' +
         '<span class="row-name">' + esc(s.displayName) +
-          (edits(s) ? '<span class="writes">writes</span>' : '') +
+          (mode(s) === 'reports' ? '' : '<span class="writes">' + esc(mode(s)) + '</span>') +
         '</span>' +
         '<p class="row-desc">' + esc(s.tagline || s.description) + '</p>' +
         '<span class="row-tools">' + toolStrip(s) +
@@ -197,7 +199,12 @@
     if (s.extraFiles && s.extraFiles.length) {
       meta.push('<span>+ ' + s.extraFiles.map(esc).join(', ') + '</span>');
     }
-    meta.push('<span>' + (edits(s) ? 'Writes to your site' : 'Read-only — reports, never rewrites') + '</span>');
+    var MODE_LABEL = {
+      writes:  'Writes to your site',
+      makes:   'Produces an artefact, touches nothing',
+      reports: 'Read-only — reports, never rewrites'
+    };
+    meta.push('<span>' + MODE_LABEL[mode(s)] + '</span>');
     $('#detail-meta').innerHTML = meta.join('');
 
     var rows = '';

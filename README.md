@@ -9,13 +9,17 @@ traffic you won.
 
 None of it is hard. It's just nobody's job.
 
-These are the checks we run on our own work, written as skills your agent can run
-on yours.
+These are the checks and artefacts we use on our own work, written as skills your
+agent can run on yours. Most of them report. Three produce something. Two write
+to a live site, and say so in their first paragraph.
 
 ## The skills
 
 | Skill | What it does |
 |---|---|
+| [website-plan](skills/website-plan) | Turn the questionnaire into a plan, and surface what the answers contradict before anyone opens Figma. |
+| [migration-map](skills/migration-map) | What has to survive the rebuild, and the redirect map that makes it survive. |
+| [style-tile](skills/style-tile) | Type, colour with contrast already checked, buttons and states, signed off before page design starts. |
 | [figma-readiness](skills/figma-readiness) | Is this Figma file structurally fit to build from? Per-page READY / NOT READY with a blocking list. |
 | [design-system-translator](skills/design-system-translator) | Map a client's Figma variables onto the tokens you already have, instead of growing a second set beside them. |
 | [media-performance](skills/media-performance) | Catch oversized images, raster icons and uploaded video during the build, not in a Lighthouse score. |

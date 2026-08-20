@@ -159,6 +159,7 @@ def main():
             "description": " ".join(fields["description"].split()),
             "tagline": tagline(body),
             "category": fields.get("category", "Uncategorised"),
+            "mode": fields.get("mode", ""),
             "tags": parse_list(fields.get("tags")),
             "tools": parse_list(fields.get("tools")),
             "toolsOptional": parse_list(fields.get("tools_optional")),
