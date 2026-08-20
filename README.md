@@ -97,12 +97,12 @@ The rest need nothing beyond your agent.
 Four rules run through all of these, and they are the reason they're worth
 installing rather than pasting a checklist into a prompt.
 
-**Report, never rewrite.** Finding a problem and fixing it are different jobs
-with different risk profiles. Most of these find. Two of them write —
-`framer-seo-fixer` and `seo-agent` — and both say so in their first paragraph,
-both go to staging first, and both have a written policy for what they will do
-without asking. A skill that edits without declaring it is the one failure this
-library will not tolerate.
+**Report, never rewrite.** Finding a problem and fixing it are different jobs,
+with different ways of going wrong. Six of these only look. Three make something
+you can throw away. Two write to a live site, `framer-seo-fixer` and `seo-agent`,
+and they tell you that in their first line, work on staging first, and say up
+front what they'll do without asking. A skill that edits without declaring it is
+the one failure this library will not tolerate.
 
 **Grade by consequence.** BLOCK means the next step will guess, fail, or have to
 be redone. WARN means it'll work but worse. NOTE is hygiene. A checker that

@@ -52,15 +52,15 @@
 
   // ---------- rendering ----------
 
-  /* Tool marks. Every tool renders as the same 18px rounded tile so the row
-     reads as one system: the true mark where the mark is simple geometry,
-     a monogram in the brand colour where it isn't. Inline SVG rather than a
-     sprite or a CDN, because the whole site is three files and should stay
-     that way. */
+  /* Tool marks. Real logos, not monograms: two Ws and two Ss are
+     indistinguishable at 22px, which defeats the point of showing a mark at
+     all. Each sits on a white tile so the brand colour carries the
+     recognition. Inline SVG rather than a sprite or a CDN, because the whole
+     site is three files and should stay that way. */
   var TOOLS = {
     'figma': {
-      label: 'Figma', bg: '#FFFFFF',
-      svg: '<svg viewBox="0 0 38 57" width="11" height="16" aria-hidden="true">' +
+      label: 'Figma',
+      svg: '<svg viewBox="0 0 38 57" width="10" height="15" aria-hidden="true">' +
            '<path fill="#1abcfe" d="M19 28.5a9.5 9.5 0 1119 0 9.5 9.5 0 01-19 0z"/>' +
            '<path fill="#0acf83" d="M0 47.5A9.5 9.5 0 019.5 38H19v9.5a9.5 9.5 0 11-19 0z"/>' +
            '<path fill="#ff7262" d="M19 0v19h9.5a9.5 9.5 0 100-19H19z"/>' +
@@ -69,24 +69,36 @@
            '</svg>'
     },
     'framer': {
-      label: 'Framer', bg: '#0055FF',
+      label: 'Framer',
       svg: '<svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true">' +
-           '<path fill="#fff" d="M4 0h16v8h-8zM4 8h16l-8 8H4zM4 16h8v8z"/></svg>'
+           '<path fill="#0055FF" d="M4 0h16v8h-8zM4 8h16l-8 8H4zM4 16h8v8z"/></svg>'
     },
-    'search-console': { label: 'Search Console', bg: '#4285F4', mono: 'G' },
-    'ahrefs':         { label: 'Ahrefs',         bg: '#054ADA', mono: 'a' },
-    'webflow':        { label: 'Webflow',        bg: '#146EF5', mono: 'W' },
-    'wordpress':      { label: 'WordPress',      bg: '#21759B', mono: 'W' },
-    'squarespace':    { label: 'Squarespace',    bg: '#1A1A1A', mono: 'S' },
-    'shopify':        { label: 'Shopify',        bg: '#5E8E3E', mono: 'S' }
+    'webflow': { label: 'Webflow',
+      svg: '<svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true">' +
+           '<path fill="#146EF5" d="m24 4.515-7.658 14.97H9.149l3.205-6.204h-.144C9.566 16.713 5.621 18.973 0 19.485v-6.118s3.596-.213 5.71-2.435H0V4.515h6.417v5.278l.144-.001 2.622-5.277h4.854v5.244h.144l2.72-5.244H24Z"/></svg>' },
+    'wordpress': { label: 'WordPress',
+      svg: '<svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true">' +
+           '<path fill="#21759B" d="M21.469 6.825c.84 1.537 1.318 3.3 1.318 5.175 0 3.979-2.156 7.456-5.363 9.325l3.295-9.527c.615-1.54.82-2.771.82-3.864 0-.405-.026-.78-.07-1.11m-7.981.105c.647-.03 1.232-.105 1.232-.105.582-.075.514-.93-.067-.899 0 0-1.755.135-2.88.135-1.064 0-2.85-.15-2.85-.15-.585-.03-.661.855-.075.885 0 0 .54.061 1.125.09l1.68 4.605-2.37 7.08L5.354 6.9c.649-.03 1.234-.1 1.234-.1.585-.075.516-.93-.065-.896 0 0-1.746.138-2.874.138-.2 0-.438-.008-.69-.015C4.911 3.15 8.235 1.215 12 1.215c2.809 0 5.365 1.072 7.286 2.833-.046-.003-.091-.009-.141-.009-1.06 0-1.812.923-1.812 1.914 0 .89.513 1.643 1.06 2.531.411.72.89 1.643.89 2.977 0 .915-.354 1.994-.821 3.479l-1.075 3.585-3.9-11.61.001.014zM12 22.784c-1.059 0-2.081-.153-3.048-.437l3.237-9.406 3.315 9.087c.024.053.05.101.078.149-1.12.393-2.325.609-3.582.609M1.211 12c0-1.564.336-3.05.935-4.39L7.29 21.709C3.694 19.96 1.212 16.271 1.211 12M12 0C5.385 0 0 5.385 0 12s5.385 12 12 12 12-5.385 12-12S18.615 0 12 0"/></svg>' },
+    'squarespace': { label: 'Squarespace',
+      svg: '<svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true">' +
+           '<path fill="#101010" d="M22.655 8.719c-1.802-1.801-4.726-1.801-6.564 0l-7.351 7.35c-.45.45-.45 1.2 0 1.65.45.449 1.2.449 1.65 0l7.351-7.351c.899-.899 2.362-.899 3.264 0 .9.9.9 2.364 0 3.264l-7.239 7.239c.9.899 2.362.899 3.263 0l5.589-5.589c1.836-1.838 1.836-4.763.037-6.563zm-2.475 2.437c-.451-.45-1.201-.45-1.65 0l-7.354 7.389c-.9.899-2.361.899-3.262 0-.45-.45-1.2-.45-1.65 0s-.45 1.2 0 1.649c1.801 1.801 4.726 1.801 6.564 0l7.351-7.35c.449-.487.449-1.239.001-1.688zm-2.439-7.35c-1.801-1.801-4.726-1.801-6.564 0l-7.351 7.351c-.45.449-.45 1.199 0 1.649s1.2.45 1.65 0l7.395-7.351c.9-.899 2.371-.899 3.27 0 .451.45 1.201.45 1.65 0 .421-.487.421-1.199-.029-1.649h-.021zm-2.475 2.437c-.45-.45-1.2-.45-1.65 0l-7.351 7.389c-.899.9-2.363.9-3.265 0-.9-.899-.9-2.363 0-3.264l7.239-7.239c-.9-.9-2.362-.9-3.263 0L1.35 8.719c-1.8 1.8-1.8 4.725 0 6.563 1.801 1.801 4.725 1.801 6.564 0l7.35-7.351c.451-.488.451-1.238 0-1.688h.002z"/></svg>' },
+    'shopify': { label: 'Shopify',
+      svg: '<svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true">' +
+           '<path fill="#7AB55C" d="M15.337 23.979l7.216-1.561s-2.604-17.613-2.625-17.73c-.018-.116-.114-.192-.211-.192s-1.929-.136-1.929-.136-1.275-1.274-1.439-1.411c-.045-.037-.075-.057-.121-.074l-.914 21.104h.023zM11.71 11.305s-.81-.424-1.774-.424c-1.447 0-1.504.906-1.504 1.141 0 1.232 3.24 1.715 3.24 4.629 0 2.295-1.44 3.76-3.406 3.76-2.354 0-3.54-1.465-3.54-1.465l.646-2.086s1.245 1.066 2.28 1.066c.675 0 .975-.545.975-.932 0-1.619-2.654-1.694-2.654-4.359-.034-2.237 1.571-4.416 4.827-4.416 1.257 0 1.875.361 1.875.361l-.945 2.715-.02.01zM11.17.83c.136 0 .271.038.405.135-.984.465-2.064 1.639-2.508 3.992-.656.213-1.293.405-1.889.578C7.697 3.75 8.951.84 11.17.84V.83zm1.235 2.949v.135c-.754.232-1.583.484-2.394.736.466-1.777 1.333-2.645 2.085-2.971.193.501.309 1.176.309 2.1zm.539-2.234c.694.074 1.141.867 1.429 1.755-.349.114-.735.231-1.158.366v-.252c0-.752-.096-1.371-.271-1.871v.002zm2.992 1.289c-.02 0-.06.021-.078.021s-.289.075-.714.21c-.423-1.233-1.176-2.37-2.508-2.37h-.115C12.135.209 11.669 0 11.265 0 8.159 0 6.675 3.877 6.21 5.846c-1.194.365-2.063.636-2.16.674-.675.213-.694.232-.772.87-.075.462-1.83 14.063-1.83 14.063L15.009 24l.927-21.166z"/></svg>' },
+    'search-console': { label: 'Search Console',
+      svg: '<svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true">' +
+           '<path fill="#458CF5" d="M8.548 1.156L6.832 2.872v1.682h1.716zm0 3.398v.035H6.832v-.035H3.386L0 7.844v3.577h2.826V8.94c0-.525.429-.954.954-.954h16.476c.525 0 .954.43.954.954v2.48h2.754V7.844l-3.386-3.29H17.3v.035h-1.717v-.035zm7.035 0H17.3V2.872l-1.717-1.716zM8.679 1.188V2.84h6.773V1.188zm11.471 7.07a.834.834 0 00-.132.01l-.543.002c-5.216.014-10.432-.008-15.648.01-.435-.063-.794.436-.716.883v2.264h17.812c-.016-.888.045-1.782-.034-2.666-.104-.342-.427-.502-.739-.502zm-15.422.634a.689.698 0 01.689.698.689.698 0 01-.689.697.689.698 0 01-.688-.697.689.698 0 01.688-.698zm2.134 0a.689.698 0 01.689.698.689.698 0 01-.689.697.689.698 0 01-.688-.697.689.698 0 01.688-.698zM.036 11.645v9.156c0 1.05.858 1.908 1.907 1.908h.883V11.645zm21.174 0v11.064h.882c1.05 0 1.908-.858 1.908-1.908v-9.156zM4.057 13.133v6.85h6.137v-6.85zm13.243.021v3.777l-1.708.977-1.708-.977v-3.758a4.006 4.006 0 000 7.23v2.441h3.457v-2.442a4.006 4.006 0 00-.041-7.248zm-13.243 8.26v1.43h7.925v-1.43z"/></svg>' },
+    'ahrefs': { label: 'Ahrefs', bg: '#054ADA', mono: 'a' }
   };
 
   function toolTile(key) {
     var t = TOOLS[key];
     if (!t) return '';
     var inner = t.svg || '<span class="tool-mono">' + esc(t.mono) + '</span>';
-    return '<span class="tool-tile" style="background:' + t.bg + '" ' +
-           'title="' + esc(t.label) + '">' + inner + '</span>';
+    var bg = t.bg ? ' style="background:' + t.bg + '"' : '';
+    return '<span class="tool-tile' + (t.bg ? ' tool-tile--solid' : '') + '"' + bg +
+           ' role="img" aria-label="' + esc(t.label) + '" title="' + esc(t.label) + '">' +
+           inner + '</span>';
   }
 
   function toolLabel(key) {
@@ -103,14 +115,11 @@
     if (!s.tools.length) {
       var w = (s.worksWith || []).filter(function (x) { return x.indexOf('any') !== 0; });
       if (!w.length) return '';
-      var named = w.slice(0, 3).map(toolLabel).join(', ');
-      var rest = w.length > 3 ? ' +' + (w.length - 3) : '';
-      return '<span class="tool-works">Works with ' + esc(named) + esc(rest) + '</span>';
+      return '<span class="tool-works">Works with</span>' +
+             w.map(toolTile).join('');
     }
-    return s.tools.map(function (k) {
-      return '<span class="tool-chip">' + toolTile(k) +
-             '<span>' + esc(toolLabel(k)) + '</span></span>';
-    }).join('') +
+    return '<span class="tool-works">Needs</span>' +
+           s.tools.map(toolTile).join('') +
     (s.toolsOptional.length
       ? '<span class="tool-plus">+' + s.toolsOptional.length + ' optional</span>'
       : '');
