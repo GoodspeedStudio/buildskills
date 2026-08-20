@@ -232,8 +232,11 @@
     }
 
     $('#view-source').href = DATA.marketplace.repository + '/blob/main/' + s.path;
-    $('#copy-skill').onclick = function () { copy(s.content, this); };
-    $('#download-skill').onclick = function () { download(s.name + '.md', s.content); };
+    var copyBtn = $('#copy-skill'), dlBtn = $('#download-skill');
+    copyBtn.onclick = gated(s, function () { copy(s.content, copyBtn); });
+    dlBtn.onclick = gated(s, function () { download(s.name + '.md', s.content); });
+    $('#lead-gate').hidden = true;
+    $('#lead-gate').innerHTML = '';
 
     $('#detail').hidden = false;
     document.body.style.overflow = 'hidden';
@@ -248,6 +251,115 @@
     if (push !== false && location.hash.indexOf('#skill/') === 0) {
       history.pushState({}, '', location.pathname);
     }
+  }
+
+  /* ---------- lead capture ----------
+     Reading is never gated: the whole library is public on GitHub and the nav
+     links straight to it. What asks for an address is taking a skill away, and
+     it asks once.
+
+     Three rules, carried over from the /contact gate:
+       - fail open. A HubSpot outage, an ad blocker or a 4s stall must never
+         stop someone getting the file. The action runs regardless.
+       - ask once. Stored in localStorage, so it never interrupts twice.
+       - always skippable, and say why. Anyone who wants the file without
+         giving an address can clone the repo, and pretending otherwise
+         would be the one dishonest thing on the site. */
+
+  var HUBSPOT = {
+    portal: '146683891',
+    form: '867b34d1-d8ab-426c-b575-fdfa7c847459',
+    endpoint: 'https://api-eu1.hsforms.com/submissions/v3/integration/submit/146683891/867b34d1-d8ab-426c-b575-fdfa7c847459',
+    timeoutMs: 4000
+  };
+  var LEAD_KEY = 'gs_buildskills_lead';
+
+  /* Someone who gave an address is never asked again. Someone who declined is
+     left alone for the rest of the visit but may be asked on a later one:
+     re-prompting on every skill in the same session is nagging, and never
+     asking again after one decline throws away every future chance. */
+  function hasLead() {
+    try {
+      return !!localStorage.getItem(LEAD_KEY) || !!sessionStorage.getItem(LEAD_KEY);
+    } catch (e) {
+      return true;   // storage blocked: never interrupt
+    }
+  }
+
+  function rememberLead() {
+    try { localStorage.setItem(LEAD_KEY, '1'); } catch (e) { /* private mode */ }
+  }
+
+  function submitLead(firstname, email, skillName) {
+    var body = {
+      fields: [
+        { name: 'firstname', value: firstname },
+        { name: 'email', value: email }
+      ],
+      context: {
+        pageUri: location.href,
+        pageName: 'buildskills — ' + skillName
+      }
+    };
+    // Race the request against a timeout. Whoever wins, the caller proceeds.
+    return Promise.race([
+      fetch(HUBSPOT.endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(body)
+      }),
+      new Promise(function (resolve) { setTimeout(resolve, HUBSPOT.timeoutMs); })
+    ]);
+  }
+
+  /* Wraps a take-away action. Runs it immediately for anyone who has already
+     given an address; otherwise shows the form once, then runs it either way. */
+  function gated(skill, run) {
+    return function () {
+      if (hasLead()) { run(); return; }
+      openGate(skill, run);
+    };
+  }
+
+  function openGate(skill, run) {
+    var el = $('#lead-gate');
+    el.hidden = false;
+    el.innerHTML =
+      '<p class="lead-gate-ask">Where should we send it?</p>' +
+      '<form class="lead-gate-form" novalidate>' +
+        '<input name="firstname" type="text" placeholder="First name" autocomplete="given-name" required>' +
+        '<input name="email" type="email" placeholder="Email" autocomplete="email" required>' +
+        '<button type="submit" class="btn btn-primary">Send it</button>' +
+      '</form>' +
+      '<p class="lead-gate-skip">' +
+        '<button type="button" class="linkish" data-skip>No thanks, just give me the file</button>' +
+        ' The repo is MIT, so you can always clone it instead.' +
+      '</p>';
+
+    var form = el.querySelector('form');
+    var done = function () { el.hidden = true; el.innerHTML = ''; run(); };
+
+    el.querySelector('[data-skip]').addEventListener('click', function () {
+      try { sessionStorage.setItem(LEAD_KEY, 'skipped'); } catch (e) {}
+      done();
+    });
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var fn = form.firstname.value.trim();
+      var em = form.email.value.trim();
+      if (!fn || em.indexOf('@') === -1) {
+        form.classList.add('is-invalid');
+        return;
+      }
+      form.querySelector('button').textContent = 'Sending';
+      rememberLead();
+      // Fail open in both directions: resolved, rejected or timed out, the
+      // person still gets what they clicked for.
+      submitLead(fn, em, skill.name).then(done, done);
+    });
+
+    form.firstname.focus();
   }
 
   // ---------- clipboard + download ----------
