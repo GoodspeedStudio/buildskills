@@ -235,13 +235,17 @@
     var copyBtn = $('#copy-skill'), dlBtn = $('#download-skill');
     copyBtn.onclick = gated(s, function () { copy(s.content, copyBtn); });
     dlBtn.onclick = gated(s, function () { download(s.name + '.md', s.content); });
-    $('#lead-gate').hidden = true;
-    $('#lead-gate').innerHTML = '';
+    // The gate node is created on demand, so it may not exist yet. Guard it:
+    // this reset sits upstream of the drawer opening, and throwing here means
+    // no drawer at all.
+    var gate = document.getElementById('lead-gate');
+    if (gate) { gate.hidden = true; gate.innerHTML = ''; }
 
     $('#detail').hidden = false;
     document.body.style.overflow = 'hidden';
     $('.detail-panel').scrollTop = 0;
-    $('.close-btn').focus();
+    var close = $('.close');
+    if (close) close.focus();   // move focus into the dialog, not just open it
     if (push !== false) history.pushState({ skill: name }, '', '#skill/' + name);
   }
 
@@ -439,7 +443,7 @@
     });
 
     document.addEventListener('click', function (e) {
-      var b = e.target.closest('.copy-btn');
+      var b = e.target.closest('.copy');
       if (!b) return;
       var el = $(b.dataset.copy);
       if (el) copy(el.textContent.trim(), b);
