@@ -266,10 +266,13 @@
          giving an address can clone the repo, and pretending otherwise
          would be the one dishonest thing on the site. */
 
+  /* Its own form, not the /contact gate's. Same portal, different GUID, so
+     someone who downloaded a markdown file is never confused with someone who
+     tried to book a call. */
   var HUBSPOT = {
     portal: '146683891',
-    form: '867b34d1-d8ab-426c-b575-fdfa7c847459',
-    endpoint: 'https://api-eu1.hsforms.com/submissions/v3/integration/submit/146683891/867b34d1-d8ab-426c-b575-fdfa7c847459',
+    form: '7a9427ac-354f-4abc-b77e-57bd81be5979',
+    endpoint: 'https://api-eu1.hsforms.com/submissions/v3/integration/submit/146683891/7a9427ac-354f-4abc-b77e-57bd81be5979',
     timeoutMs: 4000
   };
   var LEAD_KEY = 'gs_buildskills_lead';
