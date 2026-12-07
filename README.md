@@ -4,7 +4,7 @@ Agent skills for the design-to-production side of building websites and apps.
 
 Every build breaks in the same few places. A Figma file that was never fit to
 send. A second set of tokens nobody meant to create. A 4MB hero. A launch where
-212 old URLs all point at the homepage. Then six months of quietly losing the
+212 old URLs all point at the homepage. Then six months of slowly losing the
 traffic you won.
 
 None of it is hard. It's just nobody's job.
@@ -29,17 +29,21 @@ to a live site, and say so in their first paragraph.
 | [seo-agent](skills/seo-agent) | The loop that runs after launch. Seven action types, a blocking safety chain, one digest a human reads. |
 | [seo-decay-monitor](skills/seo-decay-monitor) | Which pages are losing organic traffic, and which of those are worth doing anything about. |
 
-Browse them at **[goodspeedstudio.github.io/buildskills](https://goodspeedstudio.github.io/buildskills/)**.
+Browse them at **[goodspeed.studio/buildskills](https://goodspeed.studio/buildskills)**.
 
 All of them read [CONTEXT.md](CONTEXT.md), which holds the discipline they share.
 
 ## Install
 
-With the [skills CLI](https://github.com/obra/superpowers):
+With the [skills CLI](https://github.com/vercel-labs/skills) (the [`skills` package on npm](https://www.npmjs.com/package/skills)):
 
 ```bash
 npx skills add GoodspeedStudio/buildskills
 ```
+
+To install for one agent without the prompt, add `-a` and its name, for example
+`-a claude-code`, `-a codex`, `-a cursor` or `-a windsurf`. The CLI needs Node.js
+22.20 or later.
 
 In Claude Code, as a plugin marketplace:
 
@@ -55,8 +59,8 @@ git clone https://github.com/GoodspeedStudio/buildskills.git
 cp -r buildskills/skills/figma-readiness ~/.claude/skills/
 ```
 
-Works with Claude Code, Cursor, Windsurf, and anything else supporting the Agent
-Skills spec.
+Works with Claude Code, Codex, Cursor, Windsurf, and anything else supporting the
+Agent Skills spec.
 
 ## Use
 
@@ -95,13 +99,13 @@ The rest need nothing beyond your agent.
 ## The discipline
 
 Four rules run through all of these, and they are the reason they're worth
-installing rather than pasting a checklist into a prompt.
+installing rather than pasting a list of rules into a prompt.
 
 **Report, never rewrite.** Finding a problem and fixing it are different jobs,
 with different ways of going wrong. Six of these only look. Three make something
 you can throw away. Two write to a live site, `framer-seo-fixer` and `seo-agent`,
 and they tell you that in their first line, work on staging first, and say up
-front what they'll do without asking. A skill that edits without declaring it is
+front what they'll do without asking. A skill that edits without saying so is
 the one failure this library will not tolerate.
 
 **Grade by consequence.** BLOCK means the next step will guess, fail, or have to
@@ -110,7 +114,7 @@ grades everything BLOCK gets ignored by the second project.
 
 **Never downgrade a blocker because it's late.** If someone wants to ship with an
 open blocker, that's a real decision — record it as accepted, with a name against
-it, and ship. What breaks the list is a blocker quietly becoming a warning so the
+it, and ship. What breaks the list is a blocker silently becoming a warning so the
 report can say GO.
 
 **Every skill owes you a receipt.** What it checked, what it couldn't reach, what
