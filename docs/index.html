@@ -1,176 +1,312 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en-GB">
 <head>
-<meta charset="UTF-8">
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>buildskills — borrow our design and dev team, permanently</title>
-<meta name="description" content="A skill is a page of instructions your agent reads before it builds. Install ours and it starts applying the standards we hold our own client work to. Seven skills from Goodspeed Studio, MIT licensed.">
-<meta property="og:title" content="buildskills — borrow our design and dev team. Permanently.">
-<meta property="og:description" content="A skill is a page of instructions your agent reads before it builds. Install ours and it starts applying the standards we hold our own client work to.">
+<title>Free Agent Skills for Building and Launching Websites | Goodspeed</title>
+<meta name="description" content="Free, open-source skills for Claude Code, Cursor and Codex that plan, design, check, launch and grow a website. MIT licensed, from Goodspeed.">
+<link rel="canonical" href="https://goodspeedstudio.github.io/buildskills/">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#F9F2ED">
+<meta property="og:title" content="Free Agent Skills for Building and Launching Websites | Goodspeed">
+<meta property="og:description" content="Free, open-source skills for Claude Code, Cursor and Codex that plan, design, check, launch and grow a website. MIT licensed, from Goodspeed.">
+<meta property="og:url" content="https://goodspeedstudio.github.io/buildskills/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="logos/claude.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;700&family=Geist+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-
-<nav class="nav">
-  <a class="brand" href="#top">
-    <span class="gmark" aria-hidden="true">g</span>
-    <span>buildskills</span>
-  </a>
-  <div class="nav-links">
-    <a href="#library">Library</a>
-    <a href="#install">Install</a>
-    <a href="#principles">Principles</a>
-    <a href="https://github.com/GoodspeedStudio/buildskills">GitHub</a>
-  </div>
-</nav>
-
-<header id="top" class="hero">
-  <p class="eyebrow">Agent skills from <a href="https://goodspeed.studio">Goodspeed Studio</a></p>
-  <h1>Borrow our design and dev team.<br><em>Permanently.</em></h1>
-  <p class="lede">
-    A skill is a page of instructions your agent reads before it builds. Install
-    ours and it starts applying the standards we hold our own client work to.
-  </p>
-  <div class="cmd cmd-hero">
-    <code id="cmd-hero">npx skills add GoodspeedStudio/buildskills</code>
-    <button class="copy" data-copy="#cmd-hero">Copy</button>
-  </div>
-  <p class="hero-note"><span data-count="cap"></span> skills. MIT licensed.</p>
-    <p class="hero-agents"><span class="tool-works">Runs in</span><span data-agents></span><span class="hero-agents-note">and anything else that reads SKILL.md</span></p>
-</header>
-
-<section class="premise">
-  <p>
-    Every build breaks in the same few places. A Figma file that was never fit to
-    send. A second set of tokens nobody meant to create. A 4MB hero. A launch
-    where 212 old URLs all point at the homepage. Then six months of quietly
-    losing the traffic you won.
-  </p>
-  <p class="premise-punch">None of it is hard. It's just nobody's job.</p>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header"><div class="bar">
+  <a class="brand" href="https://goodspeed.studio" aria-label="Goodspeed home"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 148 27.806" fill="none" role="img" aria-label="Goodspeed" class="gslogo"><g ><path fill="currentColor" d="M14.214 18.675a7 7 0 0 0-1.92-.511 15 15 0 0 0-1.596-.108H6.823c-.359 0-.736-.018-1.121-.045a2.6 2.6 0 0 1-.924-.224c-.215-.108-.314-.233-.314-.395q0-.284.404-.637c.278-.242.672-.529 1.157-.843.565.081 1.004.126 1.291.153.296.018.592.036.88.036 1.426 0 2.663-.18 3.668-.547q1.52-.553 2.341-1.561c.547-.673.816-1.462.816-2.35 0-.97-.323-1.75-.95-2.297-.61-.529-1.507-.914-2.673-1.148v-.421l4.879.735v-2.95H8.473c-1.533 0-2.86.223-3.946.672-1.095.448-1.938 1.085-2.503 1.884-.574.807-.86 1.749-.86 2.816q.002 1.791 1.04 2.924c.672.727 1.614 1.121 2.807 1.184v.386c-1.229.305-2.126.664-2.682 1.076-.583.43-.888.96-.888 1.57s.305 1.013.906 1.283c.556.25 1.381.385 2.449.394v.377c-1.453.17-2.565.574-3.301 1.184-.762.637-1.157 1.435-1.157 2.395 0 .807.269 1.498.807 2.045.53.547 1.364.96 2.467 1.229 1.094.269 2.502.403 4.189.403 1.874 0 3.471-.179 4.763-.529s2.296-.906 2.969-1.632c.681-.736 1.022-1.695 1.022-2.844 0-1.004-.224-1.812-.682-2.404a4.14 4.14 0 0 0-1.65-1.3zm-9.57-7.58c0-.87.304-1.587.896-2.152S7.011 8.1 8.133 8.1c1.12 0 2.054.296 2.655.879.592.583.897 1.327.897 2.206 0 .825-.287 1.49-.862 1.973-.574.494-1.462.745-2.628.745-.798 0-1.462-.117-1.982-.359-.52-.233-.915-.565-1.175-.986a2.75 2.75 0 0 1-.395-1.463m3.363 13.356c-.861 0-1.632-.053-2.287-.152-.637-.099-1.14-.278-1.49-.53-.34-.241-.502-.618-.502-1.138 0-.485.198-.933.592-1.355.395-.421 1.14-.726 2.189-.906h3.66c.26 0 .565.01.924.027.34.018.7.09 1.058.206.34.117.637.305.87.566.224.25.34.618.34 1.076 0 .457-.17.879-.528 1.21-.36.333-.933.584-1.705.745-.78.162-1.83.242-3.121.242zM29.15 6.27c-1.194-.655-2.566-.978-4.082-.978s-2.825.323-4 .95c-1.184.638-2.135 1.589-2.826 2.826-.69 1.238-1.04 2.826-1.04 4.7s.332 3.373.986 4.638c.655 1.265 1.597 2.242 2.79 2.906s2.574.996 4.108.996 2.826-.314 4.019-.933c1.193-.62 2.152-1.57 2.852-2.817.7-1.238 1.05-2.825 1.05-4.7s-.35-3.435-1.032-4.7c-.69-1.265-1.642-2.233-2.835-2.888zm.322 7.74c0 1.13-.17 2.118-.51 2.943-.333.816-.817 1.444-1.436 1.874-.619.422-1.39.646-2.305.646-1.382 0-2.485-.511-3.265-1.507-.79-1.013-1.193-2.44-1.193-4.251 0-1.193.17-2.207.511-3.014.332-.807.825-1.426 1.471-1.839.637-.413 1.39-.628 2.242-.628.97 0 1.786.233 2.44.69.655.458 1.157 1.122 1.516 1.983s.538 1.92.538 3.122zm16.576-7.74c-1.193-.655-2.565-.978-4.08-.978-1.517 0-2.826.323-4.001.95-1.184.638-2.135 1.589-2.826 2.826-.69 1.238-1.031 2.826-1.031 4.7s.332 3.373.986 4.638c.655 1.265 1.597 2.242 2.79 2.906s2.574.996 4.108.996 2.825-.314 4.019-.933c1.193-.62 2.152-1.57 2.852-2.817.7-1.238 1.05-2.825 1.05-4.7s-.35-3.435-1.032-4.7c-.69-1.265-1.642-2.233-2.835-2.888m-6.413 2.574c.637-.412 1.39-.628 2.242-.628.97 0 1.785.233 2.44.69.646.458 1.157 1.122 1.516 1.983s.538 1.92.538 3.122c0 1.13-.17 2.117-.511 2.942-.332.816-.816 1.444-1.435 1.874-.62.422-1.39.646-2.305.646-1.382 0-2.485-.511-3.265-1.507-.799-1.013-1.193-2.44-1.193-4.251 0-1.193.17-2.207.511-3.014.332-.807.825-1.426 1.471-1.839zm23.149-3.776q0 .712.108 1.614.218 1.83.51 3.651h-.385a9.3 9.3 0 0 0-.986-2.485 5.4 5.4 0 0 0-1.758-1.838c-.727-.458-1.66-.691-2.772-.691-1.381 0-2.574.377-3.534 1.112s-1.695 1.758-2.189 3.032c-.493 1.265-.735 2.727-.735 4.332 0 1.687.26 3.185.789 4.458.53 1.274 1.283 2.279 2.251 2.987.97.709 2.162 1.068 3.543 1.068q1.523.002 2.602-.601a4.8 4.8 0 0 0 1.767-1.705c.44-.708.789-1.551 1.031-2.529h.35l-.126 4.431h3.095v-7.983L66.372.117V0h-3.579v5.068zm.036 8.575v.43a6 6 0 0 1-.287 1.732 6.3 6.3 0 0 1-.807 1.695c-.341.502-.799.933-1.337 1.256s-1.175.493-1.884.493c-.789 0-1.47-.224-2.036-.655-.574-.44-1.004-1.067-1.31-1.875-.295-.816-.448-1.776-.448-2.87s.144-2.054.44-2.87c.287-.807.717-1.462 1.291-1.938.566-.475 1.274-.708 2.1-.708a3.5 3.5 0 0 1 1.551.34c.466.225.87.548 1.22.943.35.403.637.834.852 1.3s.386.933.493 1.408q.162.716.162 1.31zm17.375.116c-.619-.331-1.31-.61-2.063-.825a24 24 0 0 0-2.323-.538q-1.187-.27-2.117-.538-.9-.253-1.426-.682c-.332-.278-.493-.637-.493-1.094 0-.619.269-1.094.816-1.444.556-.359 1.345-.538 2.332-.538.753 0 1.426.107 1.991.332.556.215 1.005.529 1.328.932.323.404.502.933.538 1.579v.143l2.978-.932v-.09c-.135-.96-.484-1.812-1.059-2.53-.565-.717-1.336-1.282-2.287-1.668-.942-.386-2.099-.574-3.426-.574-1.328 0-2.539.206-3.525.628-.996.422-1.75.996-2.26 1.713-.512.727-.772 1.579-.772 2.539 0 .879.188 1.623.565 2.215a4.16 4.16 0 0 0 1.552 1.417c.645.35 1.345.637 2.099.852.744.216 1.489.395 2.224.539a24 24 0 0 1 2.17.52c.602.18 1.068.413 1.391.682.314.269.466.637.466 1.112 0 .619-.278 1.094-.86 1.444-.593.359-1.445.538-2.539.538-.942 0-1.75-.134-2.413-.395-.655-.26-1.175-.61-1.525-1.058-.35-.44-.538-.95-.556-1.516v-.152l-2.852.968v.081c.045.727.242 1.408.583 2 .34.601.816 1.113 1.417 1.543s1.337.754 2.189.987c.852.224 1.838.34 2.942.34 1.408 0 2.646-.188 3.686-.555 1.04-.377 1.848-.942 2.404-1.687.547-.744.834-1.668.834-2.753 0-.88-.18-1.615-.538-2.18a3.95 3.95 0 0 0-1.48-1.364zm16.073-7.355c-1.005-.735-2.252-1.112-3.713-1.112-.987 0-1.857.188-2.566.565A4.45 4.45 0 0 0 88.24 7.5c-.43.681-.771 1.498-1.014 2.43l-.26-.017.09-4.225h-3.121v21.231h3.552v-4.476q0-.767-.081-1.641a42 42 0 0 0-.198-1.758 21 21 0 0 0-.278-1.597h.296c.26.88.61 1.677 1.04 2.395a5.2 5.2 0 0 0 1.777 1.794c.735.448 1.65.673 2.727.673 1.444 0 2.655-.377 3.606-1.13.95-.745 1.677-1.768 2.17-3.032.493-1.256.736-2.7.736-4.288s-.251-3.13-.754-4.404c-.502-1.283-1.265-2.314-2.27-3.05zm-.619 7.427c0 1.05-.153 2-.448 2.835-.296.825-.736 1.48-1.31 1.946-.565.466-1.274.7-2.099.7-.565 0-1.094-.117-1.552-.359a4.3 4.3 0 0 1-1.22-.933 5.3 5.3 0 0 1-.87-1.282 8 8 0 0 1-.529-1.409 5.4 5.4 0 0 1-.18-1.327v-.43q0-.878.297-1.795c.297-.917.484-1.184.852-1.704s.816-.942 1.336-1.265c.52-.314 1.14-.475 1.848-.475.78 0 1.471.224 2.036.673.574.448 1.023 1.076 1.337 1.874.323.807.484 1.794.484 2.942zm16.666 2.853a6 6 0 0 1-.467 1.085 3.2 3.2 0 0 1-.735.888 3.6 3.6 0 0 1-1.112.61c-.431.152-.969.224-1.579.224-1.462 0-2.601-.457-3.382-1.363-.708-.817-1.094-2.027-1.166-3.597l11.23-.108h.108v-.107c.063-1.498-.063-2.835-.368-3.956-.305-1.13-.771-2.081-1.381-2.825a5.7 5.7 0 0 0-2.27-1.696c-.896-.376-1.919-.565-3.049-.565-1.193 0-2.287.224-3.247.655a6.8 6.8 0 0 0-2.44 1.83c-.646.771-1.148 1.713-1.489 2.79s-.511 2.25-.511 3.507c0 1.255.17 2.43.511 3.435s.852 1.875 1.534 2.592 1.525 1.265 2.511 1.642c.987.376 2.126.556 3.4.556 1.004 0 1.901-.108 2.673-.323a6.4 6.4 0 0 0 2.045-.969 5.4 5.4 0 0 0 1.435-1.552 8 8 0 0 0 .852-2.054l.027-.116-3.112-.691-.027.099zm-8.297-4.431a7 7 0 0 1 .394-1.382c.359-.87.861-1.534 1.498-1.982.637-.449 1.391-.673 2.243-.673.789 0 1.489.198 2.072.583.592.386 1.049.969 1.363 1.75.189.466.296 1.004.332 1.614zm24.165 4.43a6 6 0 0 1-.466 1.086 3.2 3.2 0 0 1-.736.888 3.6 3.6 0 0 1-1.112.61c-.431.152-.969.224-1.579.224-1.462 0-2.601-.457-3.381-1.363-.709-.817-1.095-2.027-1.167-3.597l11.231-.108h.107v-.107c.063-1.498-.063-2.835-.368-3.956-.305-1.13-.771-2.081-1.381-2.825a5.8 5.8 0 0 0-2.269-1.696c-.897-.376-1.92-.565-3.05-.565-1.193 0-2.287.224-3.247.655a6.8 6.8 0 0 0-2.44 1.83c-.646.771-1.148 1.713-1.489 2.79s-.511 2.25-.511 3.507c0 1.255.17 2.43.511 3.435s.852 1.875 1.534 2.592a6.6 6.6 0 0 0 2.512 1.642c.986.376 2.125.556 3.399.556 1.005 0 1.902-.108 2.673-.323a6.4 6.4 0 0 0 2.045-.969 5.2 5.2 0 0 0 1.435-1.552 8 8 0 0 0 .852-2.054l.027-.116-3.112-.691-.027.099zm-8.297-4.43c.09-.503.224-.96.395-1.382.358-.87.861-1.534 1.498-1.982.636-.449 1.39-.673 2.242-.673.789 0 1.489.198 2.072.583.592.386 1.049.969 1.363 1.75.189.466.296 1.004.332 1.614zM143.978 0v5.068q0 .712.107 1.614c.072.583.153 1.211.243 1.875q.134.928.269 1.776h-.386a9.3 9.3 0 0 0-.987-2.485 5.4 5.4 0 0 0-1.758-1.838c-.726-.458-1.659-.691-2.771-.691-1.382 0-2.566.377-3.534 1.112-.96.736-1.696 1.758-2.189 3.032-.493 1.265-.745 2.727-.745 4.332 0 1.687.261 3.185.79 4.458s1.282 2.279 2.251 2.987 2.162 1.068 3.543 1.068c1.014 0 1.884-.198 2.601-.601a4.8 4.8 0 0 0 1.767-1.705c.44-.7.79-1.551 1.032-2.529h.35l-.126 4.431h3.095v-7.983l.027-13.804V0zm-8.073 13.858c0-1.085.144-2.054.44-2.87.287-.807.726-1.462 1.291-1.938.565-.475 1.274-.708 2.09-.708.565 0 1.094.116 1.552.34.466.225.87.548 1.22.942.35.404.637.835.852 1.301s.386.942.493 1.408q.162.716.162 1.31v.43a6 6 0 0 1-.287 1.732 6.3 6.3 0 0 1-.808 1.695 4.3 4.3 0 0 1-1.336 1.256c-.538.322-1.175.493-1.884.493-.789 0-1.471-.224-2.036-.655-.574-.44-1.005-1.067-1.309-1.875-.296-.816-.449-1.776-.449-2.87z"></path></g></svg></a>
+  <nav class="nav" aria-label="Main"><a href="https://goodspeed.studio/services">Services</a><a href="https://goodspeed.studio/casestudies">Case Studies</a><a href="https://goodspeed.studio/free-tools">Free Tools</a></nav>
+  <a class="btn btn--primary" href="https://goodspeed.studio/contact" target="_blank" rel="noopener"><span>Book a 20-min call</span><span class="btn__icon btn__icon--dark"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+</div></header>
+<main id="main">
+<section class="hero" aria-labelledby="bs-title">
+  <p class="label">Free agent skills</p>
+  <h1 id="bs-title" class="display title">Free agent skills for building and launching websites</h1>
+  <p class="lead">Skills your AI agent can run on your own project, from planning a site to keeping it ranking. They are the checks and working files we use on our own work, open source and free to install.</p>
+  <div class="cmd heroCmd"><code>npx skills add GoodspeedStudio/buildskills</code><button type="button" class="copy" data-copy="npx skills add GoodspeedStudio/buildskills" aria-label="Copy: npx skills add GoodspeedStudio/buildskills">Copy</button></div>
+  <p class="agents"><span>Works with</span><b><img class="brandlogo" src="logos/claude.svg" width="15" height="15" alt="Claude">Claude Code</b><b><img class="brandlogo" src="logos/openai.svg" width="15" height="15" alt="OpenAI">Codex</b><b><img class="brandlogo" src="logos/cursor.svg" width="15" height="15" alt="Cursor">Cursor</b><b><img class="brandlogo" src="logos/windsurf.svg" width="15" height="15" alt="Windsurf">Windsurf</b><span>and any agent that reads SKILL.md</span></p>
+  <div class="heroBtns"><a class="btn btn--primary" href="#catalogue"><span>Browse the skills</span><span class="btn__icon btn__icon--dark"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a><a class="btn btn--outline" href="https://github.com/GoodspeedStudio/buildskills" target="_blank" rel="noopener"><span>View on GitHub</span><span class="btn__icon btn__icon--accent"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></div>
 </section>
 
-<main id="library" class="library">
-  <div class="library-head">
-    <h2>The library</h2>
-    <div class="controls">
-      <input id="search" type="search" placeholder="Search" autocomplete="off" aria-label="Search skills">
-      <div id="facets" class="facets"></div>
-    </div>
+<section class="section sec" aria-labelledby="bs-how"><div class="container">
+  <div class="head"><p class="label">How it works</p><h2 id="bs-how" class="display h2-lg">From install to answer</h2></div>
+  <ol class="steps"><li><span class="stepNo">1</span><h3>Install</h3><p>Add the library with one command, or copy only the skills you want into your agent's skills folder.</p></li><li><span class="stepNo">2</span><h3>Ask in plain words</h3><p>Say what you need, for example “is this Figma file ready to build?”, and the agent picks the matching skill and follows it.</p></li><li><span class="stepNo">3</span><h3>Review what comes back</h3><p>You get a graded report, a verdict or a file you can edit. Only two skills touch a live site, and each one says so up front.</p></li></ol>
+</div></section>
+
+<section class="section sec" id="install" aria-labelledby="bs-install"><div class="container">
+  <div class="head"><p class="label">Install</p><h2 id="bs-install" class="display h2-lg">Install in your agent</h2><p class="sectionLead">Pick your agent. Each route puts the same SKILL.md files on disk, and every skill in the library is included.</p></div>
+  <div class="installGrid">
+    <div class="install">
+  <div class="tabs" role="tablist" aria-label="Choose your agent">
+  <button type="button" role="tab" id="tab-claude" aria-selected="true" aria-controls="panel-claude" class="tab tabOn" tabindex="0"><img class="brandlogo" src="logos/claude.svg" width="18" height="18" alt="Claude"><span>Claude Code</span></button><button type="button" role="tab" id="tab-codex" aria-selected="false" aria-controls="panel-codex" class="tab" tabindex="-1"><img class="brandlogo" src="logos/openai.svg" width="18" height="18" alt="OpenAI"><span>Codex</span></button><button type="button" role="tab" id="tab-cursor" aria-selected="false" aria-controls="panel-cursor" class="tab" tabindex="-1"><img class="brandlogo" src="logos/cursor.svg" width="18" height="18" alt="Cursor"><span>Cursor</span></button><button type="button" role="tab" id="tab-windsurf" aria-selected="false" aria-controls="panel-windsurf" class="tab" tabindex="-1"><img class="brandlogo" src="logos/windsurf.svg" width="18" height="18" alt="Windsurf"><span>Windsurf</span></button><button type="button" role="tab" id="tab-manual" aria-selected="false" aria-controls="panel-manual" class="tab" tabindex="-1"><span>Any other agent</span></button>
   </div>
-
-  <div id="index" class="index" aria-live="polite"></div>
-  <p id="empty" class="empty" hidden>Nothing matches. <button class="linkish" id="clear-filters">Clear</button></p>
-</main>
-
-<section id="install" class="band">
-  <div class="band-inner">
-    <h2>Install</h2>
-    <p class="band-lede">SKILL.md is an open format. Every route below puts the same file on disk.</p>
-
-    <div class="tabs" id="install-tabs">
-      <button class="tab is-active" data-tab="cli">Skills CLI</button>
-      <button class="tab" data-tab="claude">Claude Code</button>
-      <button class="tab" data-tab="manual">Anything else</button>
-    </div>
-
-    <div class="tabpanel is-active" data-panel="cli">
-      <div class="cmd"><code id="c1">npx skills add GoodspeedStudio/buildskills</code><button class="copy" data-copy="#c1">Copy</button></div>
-      <p class="note">Installs all <span data-count></span>.</p>
-    </div>
-    <div class="tabpanel" data-panel="claude">
-      <div class="cmd"><code id="c2">/plugin marketplace add GoodspeedStudio/buildskills</code><button class="copy" data-copy="#c2">Copy</button></div>
-      <div class="cmd"><code id="c3">/plugin install buildskills</code><button class="copy" data-copy="#c3">Copy</button></div>
-    </div>
-    <div class="tabpanel" data-panel="manual">
-      <div class="cmd"><code id="c4">git clone https://github.com/GoodspeedStudio/buildskills.git</code><button class="copy" data-copy="#c4">Copy</button></div>
-      <p class="note">Drop any <code>skills/&lt;name&gt;/</code> folder where your agent scans: <code>~/.claude/skills/</code>, or <code>.agents/skills/</code> for most others. Or copy a skill's markdown straight off its page here.</p>
-    </div>
-  </div>
-</section>
-
-<section id="principles" class="principles">
-  <h2>Four rules we don't break</h2>
-  <ol class="rules">
-    <li>
-      <h3>Report, never rewrite</h3>
-      <p>Finding a problem and fixing it are different jobs, with different ways of going wrong. Six of these only look. Three make something you can throw away. Two write to a live site, and they tell you that in their first line, work on staging first, and say up front what they'll do without asking.</p>
-    </li>
-    <li>
-      <h3>A blocker should actually block</h3>
-      <p>BLOCK means the next person guesses, or the work gets done twice. WARN means it'll work, just worse. Mark everything BLOCK and nobody opens the second report.</p>
-    </li>
-    <li>
-      <h3>Being late doesn't make it smaller</h3>
-      <p>Shipping with a known problem is a perfectly good decision. Write it down, put a name next to it, ship. What ruins a checklist is a blocker quietly turning into a warning so the report can say GO.</p>
-    </li>
-    <li>
-      <h3>Show your working</h3>
-      <p>What it checked, what it couldn't get to, what it found, and anything it wasn't sure enough about to call. "Nothing wrong here" and "I couldn't open the file" must never look the same.</p>
-    </li>
-  </ol>
-</section>
-
-<section class="band band-quiet">
-  <div class="band-inner narrow">
-    <h2>Why we gave this away</h2>
-    <p>Everything in here follows fixed rules. The answer is the same on every project, so handing it over costs us nothing and saves you a fortnight of finding out the hard way.</p>
-    <p>The rest of what we do doesn't work like that. Knowing your components, your brand, why a decision got made two years ago, which corner is safe to cut this week: none of that fits in a page of instructions. A skill that doesn't know your codebase is a search engine with no index.</p>
-    <p class="closing">So the checking is free. The judgement is the job. If you'd rather not do either, <a href="https://goodspeed.studio/contact">that's what we're for</a>.</p>
-  </div>
-</section>
-
-<footer class="footer">
-  <div class="footer-inner">
-    <a class="footer-brand" href="https://goodspeed.studio">
-      <span class="gmark gmark-lg" aria-hidden="true">g</span>
-      <span>Built by <strong>Goodspeed Studio</strong></span>
-    </a>
-    <p class="footer-copy">
-      An AI product development agency in London. We build AI products, web apps,
-      automations and marketing sites, and these are the checks we run on our own
-      work. If you'd rather someone else did the build,
-      <a href="https://goodspeed.studio/contact">get in touch</a>. If not, the repo
-      is MIT and that's genuinely fine.
-    </p>
-    <div class="footer-links">
-      <a href="https://goodspeed.studio">goodspeed.studio</a>
-      <a href="https://github.com/GoodspeedStudio/buildskills">Repository</a>
-      <a href="https://github.com/GoodspeedStudio/buildskills/blob/main/CONTEXT.md">CONTEXT.md</a>
-    </div>
-  </div>
-</footer>
-
-<div id="detail" class="detail" hidden>
-  <div class="detail-scrim" data-close></div>
-  <article class="detail-panel" role="dialog" aria-modal="true" aria-labelledby="detail-title">
-    <header class="detail-head">
-      <div>
-        <span class="stage-tag" id="detail-category"></span>
-        <h2 id="detail-title"></h2>
-      </div>
-      <button class="close" data-close aria-label="Close">×</button>
-    </header>
-    <p id="detail-tagline" class="detail-tagline"></p>
-    <div id="detail-actions-anchor"></div>
-    <div class="cmd cmd-skill"><code id="skill-install"></code><button class="copy" data-copy="#skill-install">Copy</button></div>
-    <p class="skill-install-note">Installs this one skill. <a href="#install">All <span data-count></span></a>, or clone the repo.</p>
-    <div class="detail-actions">
-      <button class="btn btn-primary" id="copy-skill">Copy SKILL.md</button>
-      <button class="btn" id="download-skill">Download</button>
-      <a class="btn" id="view-source" href="#">GitHub</a>
-    </div>
-    <div class="detail-meta" id="detail-meta"></div>
-    <div class="detail-tools" id="detail-tools"></div>
-    <div class="detail-body markdown" id="detail-body"></div>
-  </article>
+  <div role="tabpanel" id="panel-claude" aria-labelledby="tab-claude" class="panel"><ol class="installSteps"><li><p class="cmdLabel"><span class="stepDot">1</span>Add the plugin marketplace, inside Claude Code</p><div class="cmd "><code>/plugin marketplace add GoodspeedStudio/buildskills</code><button type="button" class="copy" data-copy="/plugin marketplace add GoodspeedStudio/buildskills" aria-label="Copy: /plugin marketplace add GoodspeedStudio/buildskills">Copy</button></div></li><li><p class="cmdLabel"><span class="stepDot">2</span>Then install the plugin</p><div class="cmd "><code>/plugin install buildskills</code><button type="button" class="copy" data-copy="/plugin install buildskills" aria-label="Copy: /plugin install buildskills">Copy</button></div></li><li><p class="cmdLabel"><span class="stepDot">3</span>Or use the skills CLI from your project folder</p><div class="cmd "><code>npx skills add GoodspeedStudio/buildskills -a claude-code</code><button type="button" class="copy" data-copy="npx skills add GoodspeedStudio/buildskills -a claude-code" aria-label="Copy: npx skills add GoodspeedStudio/buildskills -a claude-code">Copy</button></div></li></ol><p class="panelNote">The CLI puts the skills in .claude/skills/ in your project. Add -g to install them for every project, in ~/.claude/skills/.</p></div><div role="tabpanel" id="panel-codex" aria-labelledby="tab-codex" class="panel"><ol class="installSteps"><li><p class="cmdLabel"><span class="stepDot">1</span>Run from your project folder</p><div class="cmd "><code>npx skills add GoodspeedStudio/buildskills -a codex</code><button type="button" class="copy" data-copy="npx skills add GoodspeedStudio/buildskills -a codex" aria-label="Copy: npx skills add GoodspeedStudio/buildskills -a codex">Copy</button></div></li></ol><p class="panelNote">Installs to .agents/skills/ in your project. Add -g to install them for every project, in ~/.agents/skills/.</p></div><div role="tabpanel" id="panel-cursor" aria-labelledby="tab-cursor" class="panel"><ol class="installSteps"><li><p class="cmdLabel"><span class="stepDot">1</span>Run from your project folder</p><div class="cmd "><code>npx skills add GoodspeedStudio/buildskills -a cursor</code><button type="button" class="copy" data-copy="npx skills add GoodspeedStudio/buildskills -a cursor" aria-label="Copy: npx skills add GoodspeedStudio/buildskills -a cursor">Copy</button></div></li></ol><p class="panelNote">Installs to .agents/skills/ in your project. Add -g to install them for every project, in ~/.cursor/skills/.</p></div><div role="tabpanel" id="panel-windsurf" aria-labelledby="tab-windsurf" class="panel"><ol class="installSteps"><li><p class="cmdLabel"><span class="stepDot">1</span>Run from your project folder</p><div class="cmd "><code>npx skills add GoodspeedStudio/buildskills -a windsurf</code><button type="button" class="copy" data-copy="npx skills add GoodspeedStudio/buildskills -a windsurf" aria-label="Copy: npx skills add GoodspeedStudio/buildskills -a windsurf">Copy</button></div></li></ol><p class="panelNote">Installs to .windsurf/skills/ in your project. Add -g to install them for every project, in ~/.codeium/windsurf/skills/.</p></div><div role="tabpanel" id="panel-manual" aria-labelledby="tab-manual" class="panel"><ol class="installSteps"><li><p class="cmdLabel"><span class="stepDot">1</span>Clone the repo</p><div class="cmd "><code>git clone https://github.com/GoodspeedStudio/buildskills.git</code><button type="button" class="copy" data-copy="git clone https://github.com/GoodspeedStudio/buildskills.git" aria-label="Copy: git clone https://github.com/GoodspeedStudio/buildskills.git">Copy</button></div></li><li><p class="cmdLabel"><span class="stepDot">2</span>Copy the skills you want into your agent's skills folder</p><div class="cmd "><code>cp -r buildskills/skills/figma-readiness ~/.claude/skills/</code><button type="button" class="copy" data-copy="cp -r buildskills/skills/figma-readiness ~/.claude/skills/" aria-label="Copy: cp -r buildskills/skills/figma-readiness ~/.claude/skills/">Copy</button></div></li></ol><p class="panelNote">Each skill is a plain folder with a SKILL.md file, so any agent that reads the Agent Skills format can use it. Swap ~/.claude/skills/ for the folder your agent reads.</p></div>
 </div>
+    <aside class="installSide" aria-label="Good to know">
+      <h3>Good to know</h3>
+      <ul><li>The skills CLI needs Node.js 22.20 or later.</li><li>To install one skill, add <code>--skill</code> and its name, for example <code>--skill launch-preflight</code>.</li><li>To see every skill before you install, run <code>npx skills add GoodspeedStudio/buildskills --list</code>.</li></ul>
+      <h3>Included</h3>
+      <ul class="included"><li><a href="#website-plan">website-plan</a></li><li><a href="#migration-map">migration-map</a></li><li><a href="#style-tile">style-tile</a></li><li><a href="#figma-readiness">figma-readiness</a></li><li><a href="#design-system-translator">design-system-translator</a></li><li><a href="#media-performance">media-performance</a></li><li><a href="#launch-preflight">launch-preflight</a></li><li><a href="#accessibility-readiness">accessibility-readiness</a></li><li><a href="#seo-decay-monitor">seo-decay-monitor</a></li><li><a href="#framer-seo-fixer">framer-seo-fixer</a></li><li><a href="#seo-agent">seo-agent</a></li></ul>
+    </aside>
+  </div>
+</div></section>
 
-<script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+<section class="section sec secEnd" id="catalogue" aria-labelledby="bs-cat"><div class="container">
+  <div class="head"><p class="label">The skills</p><h2 id="bs-cat" class="display h2-lg">Skills for every stage</h2><p class="sectionLead">Each card shows what the skill needs and whether it only reports, makes a file or edits a live site.</p></div>
+  <nav class="chips" aria-label="Jump to a stage"><a href="#stage-plan">Plan</a><a href="#stage-design">Design</a><a href="#stage-build">Build</a><a href="#stage-launch">Launch</a><a href="#stage-grow">Grow</a><a href="#migration">Migration</a><a href="#on-request">On request</a></nav>
+  <div class="stage" id="stage-plan"><div class="stageHead"><h3 class="display stageName">Plan</h3><p>Before anyone designs anything.</p></div><div class="grid"><article class="card" id="website-plan">
+  <div class="cardTop"><code class="slug">website-plan</code><span class="mode mode_makes">Makes a file</span></div>
+  <h3 class="cardTitle">Website Plan</h3>
+  <p class="cardText">Turns a completed questionnaire into a plan, and flags what the answers contradict.</p>
+  
+  <p class="marks"><span>Works with</span><img class="brandlogo" src="logos/framer.svg" width="16" height="16" alt="Framer"><img class="brandlogo" src="logos/webflow.svg" width="16" height="16" alt="Webflow"><img class="brandlogo" src="logos/wordpress.svg" width="16" height="16" alt="WordPress"><img class="brandlogo" src="logos/squarespace.svg" width="16" height="16" alt="Squarespace"><img class="brandlogo" src="logos/shopify.svg" width="16" height="16" alt="Shopify"></p>
+  <details class="more"><summary><span>Details</span><span class="plus" aria-hidden="true"></span></summary>
+  <div class="moreBody">
+    <h4>What it does</h4><p>Reads the answers, names the positioning, sizes the scope against the deadline and lists what is missing. It then produces the page list, the CMS shape and the risks. Gaps in the answers become findings, not guesses.</p>
+    <h4>What you get</h4><p>A plan you can build from, with the contradictions named.</p>
+    <h4>Does it change anything?</h4><p>Does not touch your site.</p>
+    <h4>Use it when you say</h4><ul class="says"><li>&ldquo;plan this website&rdquo;</li><li>&ldquo;we've got the questionnaire back&rdquo;</li><li>&ldquo;scope this site&rdquo;</li></ul>
+    <h4>Try asking</h4><p class="ask">We've got the questionnaire back. Turn it into a plan.</p>
+    <h4>Works with</h4><p>Any platform, Framer, Webflow, WordPress, Squarespace, Shopify</p>
+    <h4>Install just this one</h4><div class="cmd "><code>npx skills add GoodspeedStudio/buildskills --skill website-plan</code><button type="button" class="copy" data-copy="npx skills add GoodspeedStudio/buildskills --skill website-plan" aria-label="Copy: npx skills add GoodspeedStudio/buildskills --skill website-plan">Copy</button></div>
+    <p class="smallNote">Add -a and your agent, for example -a codex, to skip the agent prompt.</p>
+    <a class="ghLink" href="https://github.com/GoodspeedStudio/buildskills/tree/main/skills/website-plan" target="_blank" rel="noopener">View website-plan on GitHub</a>
+  </div></details>
+</article>
+<article class="card" id="migration-map">
+  <div class="cardTop"><code class="slug">migration-map</code><span class="mode mode_makes">Makes a file</span></div>
+  <h3 class="cardTitle">Migration Map</h3>
+  <p class="cardText">Works out what has to survive a rebuild and produces the redirect map.</p>
+  <ul class="tags" aria-label="What it needs"><li class="tagOpt"><img class="brandlogo" src="logos/googlesearchconsole.svg" width="14" height="14" alt="Google Search Console">Optional Search Console</li><li class="tagOpt">Optional Ahrefs</li></ul>
+  <p class="marks"><span>Works with</span><img class="brandlogo" src="logos/framer.svg" width="16" height="16" alt="Framer"><img class="brandlogo" src="logos/webflow.svg" width="16" height="16" alt="Webflow"><img class="brandlogo" src="logos/wordpress.svg" width="16" height="16" alt="WordPress"><img class="brandlogo" src="logos/squarespace.svg" width="16" height="16" alt="Squarespace"><img class="brandlogo" src="logos/shopify.svg" width="16" height="16" alt="Shopify"></p>
+  <details class="more"><summary><span>Details</span><span class="plus" aria-hidden="true"></span></summary>
+  <div class="moreBody">
+    <h4>What it does</h4><p>Crawls the old site and finds the URLs that earn traffic and links. It matches each one to a destination on the new site and flags the ones with nowhere to go, so a relaunch does not send every old URL to the homepage.</p>
+    <h4>What you get</h4><p>A redirect map and a list of pages with no home.</p>
+    <h4>Does it change anything?</h4><p>Does not apply the redirects.</p>
+    <h4>Use it when you say</h4><ul class="says"><li>&ldquo;we're rebuilding the site&rdquo;</li><li>&ldquo;what happens to the old URLs&rdquo;</li><li>&ldquo;will we lose rankings&rdquo;</li></ul>
+    <h4>Try asking</h4><p class="ask">We're rebuilding the site. Make the redirect map for https://example.com.</p>
+    <h4>Works with</h4><p>Framer, Webflow, WordPress, Squarespace, Shopify</p>
+    <h4>Install just this one</h4><div class="cmd "><code>npx skills add GoodspeedStudio/buildskills --skill migration-map</code><button type="button" class="copy" data-copy="npx skills add GoodspeedStudio/buildskills --skill migration-map" aria-label="Copy: npx skills add GoodspeedStudio/buildskills --skill migration-map">Copy</button></div>
+    <p class="smallNote">Add -a and your agent, for example -a codex, to skip the agent prompt.</p>
+    <a class="ghLink" href="https://github.com/GoodspeedStudio/buildskills/tree/main/skills/migration-map" target="_blank" rel="noopener">View migration-map on GitHub</a>
+  </div></details>
+</article></div></div>
+<div class="stage" id="stage-design"><div class="stageHead"><h3 class="display stageName">Design</h3><p>Before anyone starts building.</p></div><div class="grid"><article class="card" id="style-tile">
+  <div class="cardTop"><code class="slug">style-tile</code><span class="mode mode_makes">Makes a file</span></div>
+  <h3 class="cardTitle">Style Tile</h3>
+  <p class="cardText">Turns a client's words and reference sites into a style tile to sign off before page design.</p>
+  <ul class="tags" aria-label="What it needs"><li class="tagOpt"><img class="brandlogo" src="logos/figma.svg" width="14" height="14" alt="Figma">Optional Figma</li></ul>
+  <p class="marks"><span>Works with</span><img class="brandlogo" src="logos/figma.svg" width="16" height="16" alt="Figma"><img class="brandlogo" src="logos/framer.svg" width="16" height="16" alt="Framer"><img class="brandlogo" src="logos/webflow.svg" width="16" height="16" alt="Webflow"></p>
+  <details class="more"><summary><span>Details</span><span class="plus" aria-hidden="true"></span></summary>
+  <div class="moreBody">
+    <h4>What it does</h4><p>Produces the type ramp, colour roles with contrast already checked at the sizes they will be used, buttons and their states, surfaces, imagery direction and motion. It works out what the client actually liked about a reference site instead of copying it.</p>
+    <h4>What you get</h4><p>A style tile ready for sign-off.</p>
+    <h4>Does it change anything?</h4><p>Does not touch your site.</p>
+    <h4>Use it when you say</h4><ul class="says"><li>&ldquo;style tile&rdquo;</li><li>&ldquo;art direction&rdquo;</li><li>&ldquo;what should this look like&rdquo;</li></ul>
+    <h4>Try asking</h4><p class="ask">Make a style tile from this brief and these three reference sites.</p>
+    <h4>Works with</h4><p>Figma, Framer, Webflow, Any design tool</p>
+    <h4>Install just this one</h4><div class="cmd "><code>npx skills add GoodspeedStudio/buildskills --skill style-tile</code><button type="button" class="copy" data-copy="npx skills add GoodspeedStudio/buildskills --skill style-tile" aria-label="Copy: npx skills add GoodspeedStudio/buildskills --skill style-tile">Copy</button></div>
+    <p class="smallNote">Add -a and your agent, for example -a codex, to skip the agent prompt.</p>
+    <a class="ghLink" href="https://github.com/GoodspeedStudio/buildskills/tree/main/skills/style-tile" target="_blank" rel="noopener">View style-tile on GitHub</a>
+  </div></details>
+</article>
+<article class="card" id="figma-readiness">
+  <div class="cardTop"><code class="slug">figma-readiness</code><span class="mode mode_reports">Reports only</span></div>
+  <h3 class="cardTitle">Figma Readiness</h3>
+  <p class="cardText">Tells you whether a Figma file is ready to build from.</p>
+  <ul class="tags" aria-label="What it needs"><li><img class="brandlogo" src="logos/figma.svg" width="14" height="14" alt="Figma">Needs Figma MCP server</li></ul>
+  
+  <details class="more"><summary><span>Details</span><span class="plus" aria-hidden="true"></span></summary>
+  <div class="moreBody">
+    <h4>What it does</h4><p>Looks for missing auto layout, styles that cannot be resolved, fonts the target tool does not have, variants that will not transfer, repeated elements that are not components and raster icons.</p>
+    <h4>What you get</h4><p>A READY, READY WITH NOTES or NOT READY verdict for each page, with a list of blockers.</p>
+    <h4>Does it change anything?</h4><p>Never edits the Figma file.</p>
+    <h4>Use it when you say</h4><ul class="says"><li>&ldquo;is this Figma file ready&rdquo;</li><li>&ldquo;check the Figma before we build&rdquo;</li><li>&ldquo;handoff check&rdquo;</li></ul>
+    <h4>Try asking</h4><p class="ask">Is this Figma file ready to build? &lt;Figma link&gt;</p>
+    
+    <h4>Install just this one</h4><div class="cmd "><code>npx skills add GoodspeedStudio/buildskills --skill figma-readiness</code><button type="button" class="copy" data-copy="npx skills add GoodspeedStudio/buildskills --skill figma-readiness" aria-label="Copy: npx skills add GoodspeedStudio/buildskills --skill figma-readiness">Copy</button></div>
+    <p class="smallNote">Add -a and your agent, for example -a codex, to skip the agent prompt.</p>
+    <a class="ghLink" href="https://github.com/GoodspeedStudio/buildskills/tree/main/skills/figma-readiness" target="_blank" rel="noopener">View figma-readiness on GitHub</a>
+  </div></details>
+</article>
+<article class="card" id="design-system-translator">
+  <div class="cardTop"><code class="slug">design-system-translator</code><span class="mode mode_reports">Reports only</span></div>
+  <h3 class="cardTitle">Design System Translator</h3>
+  <p class="cardText">Maps a client's Figma variables onto the tokens you already have.</p>
+  <ul class="tags" aria-label="What it needs"><li><img class="brandlogo" src="logos/figma.svg" width="14" height="14" alt="Figma">Needs Figma MCP server</li></ul>
+  
+  <details class="more"><summary><span>Details</span><span class="plus" aria-hidden="true"></span></summary>
+  <div class="moreBody">
+    <h4>What it does</h4><p>Compares colour, type, spacing, radii, effects and component names against your existing system. It reports exact matches, near matches and real conflicts, so you do not end up with a second set of almost identical tokens.</p>
+    <h4>What you get</h4><p>A mapping of exact matches, near matches and conflicts. Nothing is applied for you.</p>
+    <h4>Does it change anything?</h4><p>Reports a mapping and applies nothing.</p>
+    <h4>Use it when you say</h4><ul class="says"><li>&ldquo;map these Figma variables&rdquo;</li><li>&ldquo;we keep getting duplicate tokens&rdquo;</li><li>&ldquo;translate this Figma into our tokens&rdquo;</li></ul>
+    <h4>Try asking</h4><p class="ask">Map these Figma variables onto our tokens. &lt;Figma link&gt;</p>
+    
+    <h4>Install just this one</h4><div class="cmd "><code>npx skills add GoodspeedStudio/buildskills --skill design-system-translator</code><button type="button" class="copy" data-copy="npx skills add GoodspeedStudio/buildskills --skill design-system-translator" aria-label="Copy: npx skills add GoodspeedStudio/buildskills --skill design-system-translator">Copy</button></div>
+    <p class="smallNote">Add -a and your agent, for example -a codex, to skip the agent prompt.</p>
+    <a class="ghLink" href="https://github.com/GoodspeedStudio/buildskills/tree/main/skills/design-system-translator" target="_blank" rel="noopener">View design-system-translator on GitHub</a>
+  </div></details>
+</article></div></div>
+<div class="stage" id="stage-build"><div class="stageHead"><h3 class="display stageName">Build</h3><p>While the site is being made.</p></div><div class="grid"><article class="card" id="media-performance">
+  <div class="cardTop"><code class="slug">media-performance</code><span class="mode mode_reports">Reports only</span></div>
+  <h3 class="cardTitle">Media Performance</h3>
+  <p class="cardText">Stops oversized images and video reaching production.</p>
+  
+  <p class="marks"><span>Works with</span><img class="brandlogo" src="logos/framer.svg" width="16" height="16" alt="Framer"><img class="brandlogo" src="logos/webflow.svg" width="16" height="16" alt="Webflow"><img class="brandlogo" src="logos/wordpress.svg" width="16" height="16" alt="WordPress"><img class="brandlogo" src="logos/squarespace.svg" width="16" height="16" alt="Squarespace"></p>
+  <details class="more"><summary><span>Details</span><span class="plus" aria-hidden="true"></span></summary>
+  <div class="moreBody">
+    <h4>What it does</h4><p>Checks file size, dimensions, format, raster icons that should be SVG, video encoding, duplicates, unused assets and how each file behaves on mobile.</p>
+    <h4>What you get</h4><p>Pass, warn or fail for every asset, with the recommended action.</p>
+    <h4>Does it change anything?</h4><p>Never deletes or re-encodes a file.</p>
+    <h4>Use it when you say</h4><ul class="says"><li>&ldquo;check the images&rdquo;</li><li>&ldquo;why is this page heavy&rdquo;</li><li>&ldquo;are these assets too big&rdquo;</li></ul>
+    <h4>Try asking</h4><p class="ask">Check the images on this page. https://example.com/pricing</p>
+    <h4>Works with</h4><p>Framer, Webflow, WordPress, Squarespace</p>
+    <h4>Install just this one</h4><div class="cmd "><code>npx skills add GoodspeedStudio/buildskills --skill media-performance</code><button type="button" class="copy" data-copy="npx skills add GoodspeedStudio/buildskills --skill media-performance" aria-label="Copy: npx skills add GoodspeedStudio/buildskills --skill media-performance">Copy</button></div>
+    <p class="smallNote">Add -a and your agent, for example -a codex, to skip the agent prompt.</p>
+    <a class="ghLink" href="https://github.com/GoodspeedStudio/buildskills/tree/main/skills/media-performance" target="_blank" rel="noopener">View media-performance on GitHub</a>
+  </div></details>
+</article></div></div>
+<div class="stage" id="stage-launch"><div class="stageHead"><h3 class="display stageName">Launch</h3><p>The day it goes live.</p></div><div class="grid"><article class="card" id="launch-preflight">
+  <div class="cardTop"><code class="slug">launch-preflight</code><span class="mode mode_reports">Reports only</span></div>
+  <h3 class="cardTitle">Launch Preflight</h3>
+  <p class="cardText">A go or no-go before launch day, with evidence for every check.</p>
+  
+  <p class="marks"><span>Works with</span><img class="brandlogo" src="logos/framer.svg" width="16" height="16" alt="Framer"><img class="brandlogo" src="logos/webflow.svg" width="16" height="16" alt="Webflow"><img class="brandlogo" src="logos/wordpress.svg" width="16" height="16" alt="WordPress"><img class="brandlogo" src="logos/squarespace.svg" width="16" height="16" alt="Squarespace"><img class="brandlogo" src="logos/shopify.svg" width="16" height="16" alt="Shopify"></p>
+  <details class="more"><summary><span>Details</span><span class="plus" aria-hidden="true"></span></summary>
+  <div class="moreBody">
+    <h4>What it does</h4><p>Covers redirects, DNS, analytics, forms and CRM hand-offs, sitemap, robots, favicon, Open Graph, 404s, password protection, staging URLs, indexing, CMS content and page-level SEO.</p>
+    <h4>What you get</h4><p>GO or NO-GO, with each blocker named and the evidence attached.</p>
+    <h4>Does it change anything?</h4><p>Makes no changes to the site.</p>
+    <h4>Use it when you say</h4><ul class="says"><li>&ldquo;are we ready to launch&rdquo;</li><li>&ldquo;pre-launch check&rdquo;</li><li>&ldquo;did we forget anything&rdquo;</li></ul>
+    <h4>Try asking</h4><p class="ask">Are we ready to launch tomorrow? https://staging.example.com</p>
+    <h4>Works with</h4><p>Framer, Webflow, WordPress, Squarespace, Shopify</p>
+    <h4>Install just this one</h4><div class="cmd "><code>npx skills add GoodspeedStudio/buildskills --skill launch-preflight</code><button type="button" class="copy" data-copy="npx skills add GoodspeedStudio/buildskills --skill launch-preflight" aria-label="Copy: npx skills add GoodspeedStudio/buildskills --skill launch-preflight">Copy</button></div>
+    <p class="smallNote">Add -a and your agent, for example -a codex, to skip the agent prompt.</p>
+    <a class="ghLink" href="https://github.com/GoodspeedStudio/buildskills/tree/main/skills/launch-preflight" target="_blank" rel="noopener">View launch-preflight on GitHub</a>
+  </div></details>
+</article>
+<article class="card" id="accessibility-readiness">
+  <div class="cardTop"><code class="slug">accessibility-readiness</code><span class="mode mode_reports">Reports only</span></div>
+  <h3 class="cardTitle">Accessibility Readiness</h3>
+  <p class="cardText">Finds the accessibility failures that could cost a B2B SaaS site a deal.</p>
+  <ul class="tags" aria-label="What it needs"><li class="tagOpt"><img class="brandlogo" src="logos/figma.svg" width="14" height="14" alt="Figma">Optional Figma</li></ul>
+  <p class="marks"><span>Works with</span><img class="brandlogo" src="logos/framer.svg" width="16" height="16" alt="Framer"><img class="brandlogo" src="logos/webflow.svg" width="16" height="16" alt="Webflow"><img class="brandlogo" src="logos/wordpress.svg" width="16" height="16" alt="WordPress"><img class="brandlogo" src="logos/squarespace.svg" width="16" height="16" alt="Squarespace"></p>
+  <details class="more"><summary><span>Details</span><span class="plus" aria-hidden="true"></span></summary>
+  <div class="moreBody">
+    <h4>What it does</h4><p>Walks the path to the demo or contact form with a keyboard, measures colour contrast at the size text is rendered and checks the pages nobody tests. It grades each finding by what it would cost you in a procurement review. It runs from a public URL alone, and goes deeper if you also share the design file.</p>
+    <h4>What you get</h4><p>A graded list that separates deal-blockers from housekeeping.</p>
+    <h4>Does it change anything?</h4><p>Changes nothing.</p>
+    <h4>Use it when you say</h4><ul class="says"><li>&ldquo;is this site accessible&rdquo;</li><li>&ldquo;WCAG check&rdquo;</li><li>&ldquo;will this pass a procurement review&rdquo;</li></ul>
+    <h4>Try asking</h4><p class="ask">Will this site pass a procurement review on accessibility? https://example.com</p>
+    <h4>Works with</h4><p>Framer, Webflow, WordPress, Squarespace</p>
+    <h4>Install just this one</h4><div class="cmd "><code>npx skills add GoodspeedStudio/buildskills --skill accessibility-readiness</code><button type="button" class="copy" data-copy="npx skills add GoodspeedStudio/buildskills --skill accessibility-readiness" aria-label="Copy: npx skills add GoodspeedStudio/buildskills --skill accessibility-readiness">Copy</button></div>
+    <p class="smallNote">Add -a and your agent, for example -a codex, to skip the agent prompt.</p>
+    <a class="ghLink" href="https://github.com/GoodspeedStudio/buildskills/tree/main/skills/accessibility-readiness" target="_blank" rel="noopener">View accessibility-readiness on GitHub</a>
+  </div></details>
+</article></div></div>
+<div class="stage" id="stage-grow"><div class="stageHead"><h3 class="display stageName">Grow</h3><p>Everything after launch.</p></div><div class="grid"><article class="card" id="seo-decay-monitor">
+  <div class="cardTop"><code class="slug">seo-decay-monitor</code><span class="mode mode_reports">Reports only</span></div>
+  <h3 class="cardTitle">SEO Decay Monitor</h3>
+  <p class="cardText">Finds the pages losing organic traffic and says why.</p>
+  <ul class="tags" aria-label="What it needs"><li><img class="brandlogo" src="logos/googlesearchconsole.svg" width="14" height="14" alt="Google Search Console">Needs Search Console</li></ul>
+  
+  <details class="more"><summary><span>Details</span><span class="plus" aria-hidden="true"></span></summary>
+  <div class="moreBody">
+    <h4>What it does</h4><p>Compares the last 30 days of Search Console data with the 30 before for each ranking page. It then diagnoses the likely cause, from an algorithm loss or intent shift to a seasonal dip, a retired topic or a competitor taking the position, and recommends a response.</p>
+    <h4>What you get</h4><p>A diagnosis and a recommended response for each declining page.</p>
+    <h4>Does it change anything?</h4><p>Diagnoses only and changes nothing.</p>
+    <h4>Use it when you say</h4><ul class="says"><li>&ldquo;what's losing traffic&rdquo;</li><li>&ldquo;why did this page drop&rdquo;</li><li>&ldquo;decay report&rdquo;</li></ul>
+    <h4>Try asking</h4><p class="ask">What's losing traffic on example.com?</p>
+    
+    <h4>Install just this one</h4><div class="cmd "><code>npx skills add GoodspeedStudio/buildskills --skill seo-decay-monitor</code><button type="button" class="copy" data-copy="npx skills add GoodspeedStudio/buildskills --skill seo-decay-monitor" aria-label="Copy: npx skills add GoodspeedStudio/buildskills --skill seo-decay-monitor">Copy</button></div>
+    <p class="smallNote">Add -a and your agent, for example -a codex, to skip the agent prompt.</p>
+    <a class="ghLink" href="https://github.com/GoodspeedStudio/buildskills/tree/main/skills/seo-decay-monitor" target="_blank" rel="noopener">View seo-decay-monitor on GitHub</a>
+  </div></details>
+</article>
+<article class="card" id="framer-seo-fixer">
+  <div class="cardTop"><code class="slug">framer-seo-fixer</code><span class="mode mode_edits">Edits a live site</span></div>
+  <h3 class="cardTitle">Framer SEO Fixer</h3>
+  <p class="cardText">Applies on-page SEO fixes straight to a Framer project.</p>
+  <ul class="tags" aria-label="What it needs"><li><img class="brandlogo" src="logos/framer.svg" width="14" height="14" alt="Framer">Needs Framer project (@framer/agent)</li><li class="tagOpt"><img class="brandlogo" src="logos/googlesearchconsole.svg" width="14" height="14" alt="Google Search Console">Optional Search Console</li><li class="tagOpt">Optional Ahrefs</li></ul>
+  <p class="marks"><span>Works with</span><img class="brandlogo" src="logos/framer.svg" width="16" height="16" alt="Framer"></p>
+  <details class="more"><summary><span>Details</span><span class="plus" aria-hidden="true"></span></summary>
+  <div class="moreBody">
+    <h4>What it does</h4><p>Eleven fix patterns cover titles, meta descriptions, alt text, redirect links, anchor text, schema, content freshness, canonicals, Open Graph and internal linking. It works in three tiers: Framer alone, Framer with Search Console, and Framer with Search Console and Ahrefs.</p>
+    <h4>What you get</h4><p>Low-risk fixes applied and published to staging, riskier ones drafted for your yes.</p>
+    <h4>Does it change anything?</h4><p>Edits and publishes. Run it on staging first.</p>
+    <h4>Use it when you say</h4><ul class="says"><li>&ldquo;fix SEO on my Framer site&rdquo;</li><li>&ldquo;find orphan pages&rdquo;</li><li>&ldquo;improve internal links&rdquo;</li></ul>
+    <h4>Try asking</h4><p class="ask">Fix the SEO on my Framer site, starting with titles and orphan pages.</p>
+    <h4>Works with</h4><p>Framer</p>
+    <h4>Install just this one</h4><div class="cmd "><code>npx skills add GoodspeedStudio/buildskills --skill framer-seo-fixer</code><button type="button" class="copy" data-copy="npx skills add GoodspeedStudio/buildskills --skill framer-seo-fixer" aria-label="Copy: npx skills add GoodspeedStudio/buildskills --skill framer-seo-fixer">Copy</button></div>
+    <p class="smallNote">Add -a and your agent, for example -a codex, to skip the agent prompt.</p>
+    <a class="ghLink" href="https://github.com/GoodspeedStudio/buildskills/tree/main/skills/framer-seo-fixer" target="_blank" rel="noopener">View framer-seo-fixer on GitHub</a>
+  </div></details>
+</article>
+<article class="card" id="seo-agent">
+  <div class="cardTop"><code class="slug">seo-agent</code><span class="mode mode_edits">Edits a live site</span></div>
+  <h3 class="cardTitle">SEO Agent</h3>
+  <p class="cardText">A daily SEO loop that ships routine fixes and sends one summary.</p>
+  <ul class="tags" aria-label="What it needs"><li><img class="brandlogo" src="logos/googlesearchconsole.svg" width="14" height="14" alt="Google Search Console">Needs Search Console</li><li>Needs A filled-in config.yml</li><li class="tagOpt"><img class="brandlogo" src="logos/framer.svg" width="14" height="14" alt="Framer">Optional Framer adapter</li><li class="tagOpt"><img class="brandlogo" src="logos/webflow.svg" width="14" height="14" alt="Webflow">Optional Webflow adapter</li><li class="tagOpt"><img class="brandlogo" src="logos/wordpress.svg" width="14" height="14" alt="WordPress">Optional WordPress adapter</li><li class="tagOpt">Optional Ahrefs</li></ul>
+  
+  <details class="more"><summary><span>Details</span><span class="plus" aria-hidden="true"></span></summary>
+  <div class="moreBody">
+    <h4>What it does</h4><p>Reviews what changed overnight and sorts each finding into one of seven action types. It produces the fix, ships it through a safety chain that can block it, and posts a single digest for a person to read afterwards. It is driven by a config file you fill in.</p>
+    <h4>What you get</h4><p>Routine SEO work done, and one digest to review.</p>
+    <h4>Does it change anything?</h4><p>Edits and publishes. Run it on staging first.</p>
+    <h4>Use it when you say</h4><ul class="says"><li>&ldquo;run the SEO agent&rdquo;</li><li>&ldquo;do today's SEO work&rdquo;</li><li>&ldquo;ship the SEO fixes&rdquo;</li></ul>
+    <h4>Try asking</h4><p class="ask">Do today's SEO work.</p>
+    
+    <h4>Install just this one</h4><div class="cmd "><code>npx skills add GoodspeedStudio/buildskills --skill seo-agent</code><button type="button" class="copy" data-copy="npx skills add GoodspeedStudio/buildskills --skill seo-agent" aria-label="Copy: npx skills add GoodspeedStudio/buildskills --skill seo-agent">Copy</button></div>
+    <p class="smallNote">Add -a and your agent, for example -a codex, to skip the agent prompt.</p>
+    <a class="ghLink" href="https://github.com/GoodspeedStudio/buildskills/tree/main/skills/seo-agent" target="_blank" rel="noopener">View seo-agent on GitHub</a>
+  </div></details>
+</article></div></div>
+</div></section>
+
+<section class="section section--dark migration" id="migration" aria-labelledby="bs-mig"><div class="container">
+  <div class="head headDark"><p class="label">Separate repo, migration-skills</p><h2 id="bs-mig" class="display h2-lg">Moving a site? Start with the migration skills</h2><p class="sectionLead">A second pack takes a website move from the first scan to 30 days after launch, one stage at a time. Every stage writes a file the next stage reads, and stops until its checks pass.</p></div>
+  <ol class="migList"><li><span class="migStage">Scan</span><code>migrate-risk-scan</code><p>Scan the live site and rank what would break if you moved today.</p></li><li><span class="migStage">Stage 1</span><code>migrate-inventory</code><p>List every URL, old redirect, custom code, form, endpoint and secret before anything moves.</p></li><li><span class="migStage">Stage 2</span><code>migrate-baseline</code><p>Record rankings, traffic and backlinks today, choose the stack and draft the redirect map.</p></li><li><span class="migStage">Stage 3</span><code>migrate-build</code><p>Rebuild one page group at a time, with URLs, metadata, schema and canonicals carried across.</p></li><li><span class="migStage">Stage 4</span><code>migrate-tools-tracking</code><p>Rebuild or retire every form, integration, tag, pixel and consent setting on purpose.</p></li><li><span class="migStage">Stage 5</span><code>migrate-speed</code><p>Bring every template back to the speed bar you set before the move.</p></li><li><span class="migStage">Stage 6</span><code>migrate-launch</code><p>Switch over and run every check on the real domain.</p></li><li><span class="migStage">Stage 7</span><code>migrate-monitor</code><p>Check weekly for 30 days against the baseline.</p></li><li><span class="migStage">Stage 8</span><code>migrate-improve</code><p>Make AEO and conversion changes once the move is safe.</p></li></ol>
+  <p class="migExtra">It also includes five automated checks (status, redirects, forms, noindex and tracking) and starter templates for your URL list, redirect map, forms register and decision log. The checks need Python 3.9 or later.</p>
+  <div class="migCols">
+    <div><h3>Set it up</h3><ol class="migSteps"><li>Download migration-skills-v1.zip from the repo and unzip it next to your site.</li><li>Claude Code: copy each folder in skills/ to .claude/skills/. Other agents: point the agent at skills/, or name the stage you want.</li><li>Start with the risk scan, then run the stages in order.</li></ol></div>
+    <div><h3>Then ask</h3><div class="cmd cmdDark"><code>Run the migrate-risk-scan skill on https://www.example.com</code><button type="button" class="copy" data-copy="Run the migrate-risk-scan skill on https://www.example.com" aria-label="Copy: Run the migrate-risk-scan skill on https://www.example.com">Copy</button></div></div>
+  </div>
+  <div class="btnRow"><a class="btn btn--primary" href="https://github.com/GoodspeedStudio/migration-skills/blob/main/migration-skills-v1.zip" target="_blank" rel="noopener"><span>Download the migration skills</span><span class="btn__icon btn__icon--dark"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a><a class="btn btn--ghost-light" href="https://github.com/GoodspeedStudio/migration-skills" target="_blank" rel="noopener"><span>View on GitHub</span><span class="btn__icon btn__icon--plain"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></div>
+</div></section>
+
+<section class="section sec secEnd" id="on-request" aria-labelledby="bs-more"><div class="container">
+  <div class="head"><p class="label">On request</p><h2 id="bs-more" class="display h2-lg">More skills we use on client work</h2><p class="sectionLead">These are not in a public repo yet. Ask and we will share them with your team.</p></div>
+  <ul class="reqGrid"><li class="reqCard"><span class="botMarks"><img class="brandlogo" src="logos/framer.svg" width="16" height="16" alt="Framer"><img class="brandlogo" src="logos/webflow.svg" width="16" height="16" alt="Webflow"><img class="brandlogo" src="logos/wordpress.svg" width="16" height="16" alt="WordPress"><img class="brandlogo" src="logos/shopify.svg" width="16" height="16" alt="Shopify"></span><h3>Website Teardown</h3><p>Reviews a live site on any platform, scores eight areas out of 10 with evidence, tests every button in a real browser and ranks the fixes by impact.</p></li><li class="reqCard"><h3>Comparison Article</h3><p>Writes or rewrites a vs, comparison or alternatives article for a services business, with checked facts about the competitor and a fair, lean structure.</p></li><li class="reqCard"><h3>Backlink Gap Plan</h3><p>Finds the sites linking to your competitors but not to you, using Ahrefs, and turns them into a prioritised 90-day outreach plan.</p></li></ul>
+  <div class="btnRow"><a class="btn btn--outline" href="https://goodspeed.studio/contact" target="_blank" rel="noopener"><span>Ask us for access</span><span class="btn__icon btn__icon--accent"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></div>
+</div></section>
+
+<section class="section sec secEnd" aria-labelledby="bs-faq"><div class="container">
+  <div class="head"><p class="label">FAQ</p><h2 id="bs-faq" class="display h2-lg">Questions about the skills</h2></div>
+  <div class="faq"><details class="faqItem"><summary><span>What is an agent skill?</span><span class="plus" aria-hidden="true"></span></summary><p>A skill is a folder with a SKILL.md file of written instructions. Your AI agent reads it when your request matches, then follows it as a working method. It is plain markdown, so you can read exactly what an agent will do before you install anything.</p></details><details class="faqItem"><summary><span>Which agents can use these skills?</span><span class="plus" aria-hidden="true"></span></summary><p>Claude Code, Codex, Cursor and Windsurf, plus any agent that supports the Agent Skills format. Claude Code can install the library as a plugin. Every agent can use the skills CLI, or a copied folder.</p></details><details class="faqItem"><summary><span>Will a skill change my website?</span><span class="plus" aria-hidden="true"></span></summary><p>Most only look. Website Plan, Migration Map and Style Tile make a file you can throw away. Two skills, Framer SEO Fixer and SEO Agent, write to a live site and say so in their first paragraph. Run those on staging first.</p></details><details class="faqItem"><summary><span>Do I need any accounts or tools?</span><span class="plus" aria-hidden="true"></span></summary><p>Some skills read from tools you may already use, such as Figma through its MCP server, Google Search Console, Framer and Ahrefs. Each card lists what it needs. Others need only your agent and a URL.</p></details><details class="faqItem"><summary><span>What does it cost?</span><span class="plus" aria-hidden="true"></span></summary><p>Nothing. The library is open source under the MIT licence, so you can use it, change it and share it.</p></details><details class="faqItem"><summary><span>Where do the migration skills fit in?</span><span class="plus" aria-hidden="true"></span></summary><p>They are a separate pack in the migration-skills repo, covering a full website move in eight stages plus a risk scan. Migration Map in the main library is a lighter option when you only need the redirect map.</p></details><details class="faqItem"><summary><span>Can Goodspeed do this work for us?</span><span class="plus" aria-hidden="true"></span></summary><p>Yes. If you would rather hand it over, we design, build and migrate websites for funded B2B and AI companies. Book a call and we will tell you what we would do.</p></details></div>
+</div></section>
+
+<section class="container ctaWrap" aria-labelledby="bs-cta"><div class="cta">
+  <h2 id="bs-cta" class="display h2">Rather have it done for you?</h2>
+  <p>The skills show you what needs fixing. If you would prefer a team to plan, build or migrate the site, we do that for funded B2B and AI companies.</p>
+  <a class="btn btn--primary" href="https://goodspeed.studio/contact" target="_blank" rel="noopener"><span>Talk to us</span><span class="btn__icon btn__icon--dark"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+</div></section>
+</main>
+<footer class="site-footer"><div class="container">
+  <div class="footTop">
+    <div class="footLead"><p class="footLine">Questions about a build or a move?</p><p><a href="https://goodspeed.studio/contact">Book a 20-min call</a> or write to <a href="mailto:harish@goodspeed.studio">harish@goodspeed.studio</a></p></div>
+    <div class="footCols"><div><h3>Services</h3><ul><li><a href="https://goodspeed.studio/product/signature-site">Design and build</a></li><li><a href="https://goodspeed.studio/product/migration">Website migration</a></li><li><a href="https://goodspeed.studio/product/tune-up">Tune-Up</a></li><li><a href="https://goodspeed.studio/product/embedded-team">Embedded team</a></li><li><a href="https://goodspeed.studio/services">All services</a></li></ul></div><div><h3>Resources</h3><ul><li><a href="https://goodspeed.studio/free-tools">Free tools</a></li><li><a href="https://goodspeed.studio/guides">Guides and playbooks</a></li><li><a href="https://goodspeed.studio/blog">Blogs</a></li><li><a href="https://goodspeed.studio/answers">Answers</a></li><li><a href="https://goodspeed.studio/glossary">Glossary</a></li></ul></div><div><h3>Company</h3><ul><li><a href="https://goodspeed.studio/about">About us</a></li><li><a href="https://goodspeed.studio/casestudies">Case studies</a></li><li><a href="https://goodspeed.studio/reviews">Reviews</a></li><li><a href="https://goodspeed.studio/pricing">Pricing</a></li><li><a href="https://goodspeed.studio/contact">Contact us</a></li></ul></div></div>
+  </div>
+  <div class="footBase"><p>&copy; 2026 Goodspeed. All rights reserved. Skills are MIT licensed.</p><p><a href="https://github.com/GoodspeedStudio/buildskills">Source on GitHub</a> &middot; <a href="https://goodspeed.studio/legal/privacy-policy">Privacy policy</a></p></div>
+  <div class="footMark" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 148 27.806" fill="none" role="img" aria-label="Goodspeed" class="gslogo big"><g ><path fill="currentColor" d="M14.214 18.675a7 7 0 0 0-1.92-.511 15 15 0 0 0-1.596-.108H6.823c-.359 0-.736-.018-1.121-.045a2.6 2.6 0 0 1-.924-.224c-.215-.108-.314-.233-.314-.395q0-.284.404-.637c.278-.242.672-.529 1.157-.843.565.081 1.004.126 1.291.153.296.018.592.036.88.036 1.426 0 2.663-.18 3.668-.547q1.52-.553 2.341-1.561c.547-.673.816-1.462.816-2.35 0-.97-.323-1.75-.95-2.297-.61-.529-1.507-.914-2.673-1.148v-.421l4.879.735v-2.95H8.473c-1.533 0-2.86.223-3.946.672-1.095.448-1.938 1.085-2.503 1.884-.574.807-.86 1.749-.86 2.816q.002 1.791 1.04 2.924c.672.727 1.614 1.121 2.807 1.184v.386c-1.229.305-2.126.664-2.682 1.076-.583.43-.888.96-.888 1.57s.305 1.013.906 1.283c.556.25 1.381.385 2.449.394v.377c-1.453.17-2.565.574-3.301 1.184-.762.637-1.157 1.435-1.157 2.395 0 .807.269 1.498.807 2.045.53.547 1.364.96 2.467 1.229 1.094.269 2.502.403 4.189.403 1.874 0 3.471-.179 4.763-.529s2.296-.906 2.969-1.632c.681-.736 1.022-1.695 1.022-2.844 0-1.004-.224-1.812-.682-2.404a4.14 4.14 0 0 0-1.65-1.3zm-9.57-7.58c0-.87.304-1.587.896-2.152S7.011 8.1 8.133 8.1c1.12 0 2.054.296 2.655.879.592.583.897 1.327.897 2.206 0 .825-.287 1.49-.862 1.973-.574.494-1.462.745-2.628.745-.798 0-1.462-.117-1.982-.359-.52-.233-.915-.565-1.175-.986a2.75 2.75 0 0 1-.395-1.463m3.363 13.356c-.861 0-1.632-.053-2.287-.152-.637-.099-1.14-.278-1.49-.53-.34-.241-.502-.618-.502-1.138 0-.485.198-.933.592-1.355.395-.421 1.14-.726 2.189-.906h3.66c.26 0 .565.01.924.027.34.018.7.09 1.058.206.34.117.637.305.87.566.224.25.34.618.34 1.076 0 .457-.17.879-.528 1.21-.36.333-.933.584-1.705.745-.78.162-1.83.242-3.121.242zM29.15 6.27c-1.194-.655-2.566-.978-4.082-.978s-2.825.323-4 .95c-1.184.638-2.135 1.589-2.826 2.826-.69 1.238-1.04 2.826-1.04 4.7s.332 3.373.986 4.638c.655 1.265 1.597 2.242 2.79 2.906s2.574.996 4.108.996 2.826-.314 4.019-.933c1.193-.62 2.152-1.57 2.852-2.817.7-1.238 1.05-2.825 1.05-4.7s-.35-3.435-1.032-4.7c-.69-1.265-1.642-2.233-2.835-2.888zm.322 7.74c0 1.13-.17 2.118-.51 2.943-.333.816-.817 1.444-1.436 1.874-.619.422-1.39.646-2.305.646-1.382 0-2.485-.511-3.265-1.507-.79-1.013-1.193-2.44-1.193-4.251 0-1.193.17-2.207.511-3.014.332-.807.825-1.426 1.471-1.839.637-.413 1.39-.628 2.242-.628.97 0 1.786.233 2.44.69.655.458 1.157 1.122 1.516 1.983s.538 1.92.538 3.122zm16.576-7.74c-1.193-.655-2.565-.978-4.08-.978-1.517 0-2.826.323-4.001.95-1.184.638-2.135 1.589-2.826 2.826-.69 1.238-1.031 2.826-1.031 4.7s.332 3.373.986 4.638c.655 1.265 1.597 2.242 2.79 2.906s2.574.996 4.108.996 2.825-.314 4.019-.933c1.193-.62 2.152-1.57 2.852-2.817.7-1.238 1.05-2.825 1.05-4.7s-.35-3.435-1.032-4.7c-.69-1.265-1.642-2.233-2.835-2.888m-6.413 2.574c.637-.412 1.39-.628 2.242-.628.97 0 1.785.233 2.44.69.646.458 1.157 1.122 1.516 1.983s.538 1.92.538 3.122c0 1.13-.17 2.117-.511 2.942-.332.816-.816 1.444-1.435 1.874-.62.422-1.39.646-2.305.646-1.382 0-2.485-.511-3.265-1.507-.799-1.013-1.193-2.44-1.193-4.251 0-1.193.17-2.207.511-3.014.332-.807.825-1.426 1.471-1.839zm23.149-3.776q0 .712.108 1.614.218 1.83.51 3.651h-.385a9.3 9.3 0 0 0-.986-2.485 5.4 5.4 0 0 0-1.758-1.838c-.727-.458-1.66-.691-2.772-.691-1.381 0-2.574.377-3.534 1.112s-1.695 1.758-2.189 3.032c-.493 1.265-.735 2.727-.735 4.332 0 1.687.26 3.185.789 4.458.53 1.274 1.283 2.279 2.251 2.987.97.709 2.162 1.068 3.543 1.068q1.523.002 2.602-.601a4.8 4.8 0 0 0 1.767-1.705c.44-.708.789-1.551 1.031-2.529h.35l-.126 4.431h3.095v-7.983L66.372.117V0h-3.579v5.068zm.036 8.575v.43a6 6 0 0 1-.287 1.732 6.3 6.3 0 0 1-.807 1.695c-.341.502-.799.933-1.337 1.256s-1.175.493-1.884.493c-.789 0-1.47-.224-2.036-.655-.574-.44-1.004-1.067-1.31-1.875-.295-.816-.448-1.776-.448-2.87s.144-2.054.44-2.87c.287-.807.717-1.462 1.291-1.938.566-.475 1.274-.708 2.1-.708a3.5 3.5 0 0 1 1.551.34c.466.225.87.548 1.22.943.35.403.637.834.852 1.3s.386.933.493 1.408q.162.716.162 1.31zm17.375.116c-.619-.331-1.31-.61-2.063-.825a24 24 0 0 0-2.323-.538q-1.187-.27-2.117-.538-.9-.253-1.426-.682c-.332-.278-.493-.637-.493-1.094 0-.619.269-1.094.816-1.444.556-.359 1.345-.538 2.332-.538.753 0 1.426.107 1.991.332.556.215 1.005.529 1.328.932.323.404.502.933.538 1.579v.143l2.978-.932v-.09c-.135-.96-.484-1.812-1.059-2.53-.565-.717-1.336-1.282-2.287-1.668-.942-.386-2.099-.574-3.426-.574-1.328 0-2.539.206-3.525.628-.996.422-1.75.996-2.26 1.713-.512.727-.772 1.579-.772 2.539 0 .879.188 1.623.565 2.215a4.16 4.16 0 0 0 1.552 1.417c.645.35 1.345.637 2.099.852.744.216 1.489.395 2.224.539a24 24 0 0 1 2.17.52c.602.18 1.068.413 1.391.682.314.269.466.637.466 1.112 0 .619-.278 1.094-.86 1.444-.593.359-1.445.538-2.539.538-.942 0-1.75-.134-2.413-.395-.655-.26-1.175-.61-1.525-1.058-.35-.44-.538-.95-.556-1.516v-.152l-2.852.968v.081c.045.727.242 1.408.583 2 .34.601.816 1.113 1.417 1.543s1.337.754 2.189.987c.852.224 1.838.34 2.942.34 1.408 0 2.646-.188 3.686-.555 1.04-.377 1.848-.942 2.404-1.687.547-.744.834-1.668.834-2.753 0-.88-.18-1.615-.538-2.18a3.95 3.95 0 0 0-1.48-1.364zm16.073-7.355c-1.005-.735-2.252-1.112-3.713-1.112-.987 0-1.857.188-2.566.565A4.45 4.45 0 0 0 88.24 7.5c-.43.681-.771 1.498-1.014 2.43l-.26-.017.09-4.225h-3.121v21.231h3.552v-4.476q0-.767-.081-1.641a42 42 0 0 0-.198-1.758 21 21 0 0 0-.278-1.597h.296c.26.88.61 1.677 1.04 2.395a5.2 5.2 0 0 0 1.777 1.794c.735.448 1.65.673 2.727.673 1.444 0 2.655-.377 3.606-1.13.95-.745 1.677-1.768 2.17-3.032.493-1.256.736-2.7.736-4.288s-.251-3.13-.754-4.404c-.502-1.283-1.265-2.314-2.27-3.05zm-.619 7.427c0 1.05-.153 2-.448 2.835-.296.825-.736 1.48-1.31 1.946-.565.466-1.274.7-2.099.7-.565 0-1.094-.117-1.552-.359a4.3 4.3 0 0 1-1.22-.933 5.3 5.3 0 0 1-.87-1.282 8 8 0 0 1-.529-1.409 5.4 5.4 0 0 1-.18-1.327v-.43q0-.878.297-1.795c.297-.917.484-1.184.852-1.704s.816-.942 1.336-1.265c.52-.314 1.14-.475 1.848-.475.78 0 1.471.224 2.036.673.574.448 1.023 1.076 1.337 1.874.323.807.484 1.794.484 2.942zm16.666 2.853a6 6 0 0 1-.467 1.085 3.2 3.2 0 0 1-.735.888 3.6 3.6 0 0 1-1.112.61c-.431.152-.969.224-1.579.224-1.462 0-2.601-.457-3.382-1.363-.708-.817-1.094-2.027-1.166-3.597l11.23-.108h.108v-.107c.063-1.498-.063-2.835-.368-3.956-.305-1.13-.771-2.081-1.381-2.825a5.7 5.7 0 0 0-2.27-1.696c-.896-.376-1.919-.565-3.049-.565-1.193 0-2.287.224-3.247.655a6.8 6.8 0 0 0-2.44 1.83c-.646.771-1.148 1.713-1.489 2.79s-.511 2.25-.511 3.507c0 1.255.17 2.43.511 3.435s.852 1.875 1.534 2.592 1.525 1.265 2.511 1.642c.987.376 2.126.556 3.4.556 1.004 0 1.901-.108 2.673-.323a6.4 6.4 0 0 0 2.045-.969 5.4 5.4 0 0 0 1.435-1.552 8 8 0 0 0 .852-2.054l.027-.116-3.112-.691-.027.099zm-8.297-4.431a7 7 0 0 1 .394-1.382c.359-.87.861-1.534 1.498-1.982.637-.449 1.391-.673 2.243-.673.789 0 1.489.198 2.072.583.592.386 1.049.969 1.363 1.75.189.466.296 1.004.332 1.614zm24.165 4.43a6 6 0 0 1-.466 1.086 3.2 3.2 0 0 1-.736.888 3.6 3.6 0 0 1-1.112.61c-.431.152-.969.224-1.579.224-1.462 0-2.601-.457-3.381-1.363-.709-.817-1.095-2.027-1.167-3.597l11.231-.108h.107v-.107c.063-1.498-.063-2.835-.368-3.956-.305-1.13-.771-2.081-1.381-2.825a5.8 5.8 0 0 0-2.269-1.696c-.897-.376-1.92-.565-3.05-.565-1.193 0-2.287.224-3.247.655a6.8 6.8 0 0 0-2.44 1.83c-.646.771-1.148 1.713-1.489 2.79s-.511 2.25-.511 3.507c0 1.255.17 2.43.511 3.435s.852 1.875 1.534 2.592a6.6 6.6 0 0 0 2.512 1.642c.986.376 2.125.556 3.399.556 1.005 0 1.902-.108 2.673-.323a6.4 6.4 0 0 0 2.045-.969 5.2 5.2 0 0 0 1.435-1.552 8 8 0 0 0 .852-2.054l.027-.116-3.112-.691-.027.099zm-8.297-4.43c.09-.503.224-.96.395-1.382.358-.87.861-1.534 1.498-1.982.636-.449 1.39-.673 2.242-.673.789 0 1.489.198 2.072.583.592.386 1.049.969 1.363 1.75.189.466.296 1.004.332 1.614zM143.978 0v5.068q0 .712.107 1.614c.072.583.153 1.211.243 1.875q.134.928.269 1.776h-.386a9.3 9.3 0 0 0-.987-2.485 5.4 5.4 0 0 0-1.758-1.838c-.726-.458-1.659-.691-2.771-.691-1.382 0-2.566.377-3.534 1.112-.96.736-1.696 1.758-2.189 3.032-.493 1.265-.745 2.727-.745 4.332 0 1.687.261 3.185.79 4.458s1.282 2.279 2.251 2.987 2.162 1.068 3.543 1.068c1.014 0 1.884-.198 2.601-.601a4.8 4.8 0 0 0 1.767-1.705c.44-.7.79-1.551 1.032-2.529h.35l-.126 4.431h3.095v-7.983l.027-13.804V0zm-8.073 13.858c0-1.085.144-2.054.44-2.87.287-.807.726-1.462 1.291-1.938.565-.475 1.274-.708 2.09-.708.565 0 1.094.116 1.552.34.466.225.87.548 1.22.942.35.404.637.835.852 1.301s.386.942.493 1.408q.162.716.162 1.31v.43a6 6 0 0 1-.287 1.732 6.3 6.3 0 0 1-.808 1.695 4.3 4.3 0 0 1-1.336 1.256c-.538.322-1.175.493-1.884.493-.789 0-1.471-.224-2.036-.655-.574-.44-1.005-1.067-1.309-1.875-.296-.816-.449-1.776-.449-2.87z"></path></g></svg></div>
+</div></footer>
 <script src="app.js"></script>
 </body>
 </html>
